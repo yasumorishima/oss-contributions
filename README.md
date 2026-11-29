@@ -45,7 +45,7 @@ Automated watchers that surface active open-source bounties.
 | [BirdXplorer](https://github.com/codeforjapan/BirdXplorer) | Python | 2 | 2 | 0 | 0 |
 | [mapprint](https://github.com/codeforjapan/mapprint) | SCSS | 4 | 3 | 0 | 1 |
 | [d2](https://github.com/d2lang/d2) | Go | 1 | 0 | 1 | 0 |
-| [MathCAT](https://github.com/daisy/MathCAT) | Rust | 94 | 93 | 0 | 1 |
+| [MathCAT](https://github.com/daisy/MathCAT) | Rust | 106 | 103 | 2 | 1 |
 | [abr-geocoder](https://github.com/digital-go-jp/abr-geocoder) | TypeScript | 1 | 0 | 0 | 1 |
 | [gyroflow](https://github.com/gyroflow/gyroflow) | Rust | 2 | 1 | 1 | 0 |
 | [notify-rust](https://github.com/hoodie/notify-rust) | Rust | 1 | 0 | 0 | 1 |
@@ -62,7 +62,7 @@ Automated watchers that surface active open-source bounties.
 | [d2](https://github.com/terrastruct/d2) | Go | 1 | 0 | 1 | 0 |
 | [burn](https://github.com/tracel-ai/burn) | Rust | 1 | 1 | 0 | 0 |
 | [zio](https://github.com/zio/zio) | Unknown | 2 | 0 | 0 | 2 |
-| **Total** | | **206** | **161** | **15** | **30** |
+| **Total** | | **218** | **171** | **17** | **30** |
 
 ## Contributions by Project
 
@@ -401,6 +401,18 @@ Work log and to-do for the Japanese translation: [mathcat-ja-notes](https://gith
 
 | # | PR | Status | Description |
 |---|---|---|---|
+| 106 | [#1106](https://github.com/daisy/MathCAT/pull/1106) | Merged | ja: verify the spacing modifier letters (U+02B0-02FF) in unicode-full.yaml |
+| 105 | [#1107](https://github.com/daisy/MathCAT/pull/1107) | Merged | ja: verify the supplemental punctuation (U+2E00-2E3B) in unicode-full.yaml |
+| 104 | [#1108](https://github.com/daisy/MathCAT/pull/1108) | Merged | ja: verify the miscellaneous technical symbols (U+2300-23FF) in unicode-full.yaml |
+| 103 | [#1110](https://github.com/daisy/MathCAT/pull/1110) | Merged | ja: verify the rest of the miscellaneous symbols (U+2600-26FF) in unicode-full.yaml |
+| 102 | [#1112](https://github.com/daisy/MathCAT/pull/1112) | Merged | ja: verify the combining marks and Greek extras (U+0300-03FF) in unicode-full.yaml |
+| 101 | [#1113](https://github.com/daisy/MathCAT/pull/1113) | Merged | ja: verify the Cyrillic small letters (U+0430-044F) in unicode-full.yaml |
+| 100 | [#1114](https://github.com/daisy/MathCAT/pull/1114) | Merged | ja: verify the MathType integral loops and accents (U+EE00-EEFF) in unicode-full.yaml |
+| 99 | [#1116](https://github.com/daisy/MathCAT/pull/1116) | Merged | ja: verify the MathType symbols in U+EF00-EFFF in unicode-full.yaml |
+| 98 | [#1117](https://github.com/daisy/MathCAT/pull/1117) | Merged | ja: verify the private-use symbols in U+F700-F8FF in unicode-full.yaml |
+| 97 | [#1118](https://github.com/daisy/MathCAT/pull/1118) | Merged | ja: verify the CJK brackets and dashes in U+3000-30FF in unicode-full.yaml |
+| 96 | [#1122](https://github.com/daisy/MathCAT/pull/1122) | Open | ja: read ⇒ as ならば |
+| 95 | [#1123](https://github.com/daisy/MathCAT/pull/1123) | Open | ja: read metre units squared and cubed as 平方 and 立方 |
 | 94 | [#1076](https://github.com/daisy/MathCAT/pull/1076) | Merged | ja: add the telegraph symbols for months, hours and days |
 | 93 | [#1078](https://github.com/daisy/MathCAT/pull/1078) | Merged | ja: add the circled and parenthesized ideographs and katakana, and verify the enclosed numbers |
 | 92 | [#1084](https://github.com/daisy/MathCAT/pull/1084) | Merged | ja: verify the supplemental math operators (U+2A00-2AFF) in unicode-full.yaml |
