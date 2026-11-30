@@ -80,10 +80,12 @@ if len(sys.argv) > 3:
     skip = ar.PROJECTS["d2"]["candidate_skip_jobs"]
     text = subprocess.run(["git", "show", "HEAD:.github/workflows/ci.yml"], cwd=d2,
                           capture_output=True, check=True).stdout.decode()
-    out = ar.skip_selected_jobs(text, skip)
+    always = ar.PROJECTS["d2"]["candidate_skip_always_jobs"]
+    out = ar.skip_selected_jobs(ar.skip_selected_jobs(text, skip), always, "always()")
     y, full = yaml.safe_load(out), yaml.safe_load(text)
-    check("d2: skipped jobs are off", all(y["jobs"][j]["if"] is False for j in skip))
-    for j in skip:
+    check("d2: skipped jobs are off", all(y["jobs"][j]["if"] is False for j in skip + always))
+    check("d2: the aggregator is off", y["jobs"]["ci"]["if"] is False)
+    for j in skip + always:
         full["jobs"][j]["if"] = False
     check("d2: CI-only edit changes nothing else", y == full)
     check("d2: same number of lines", len(out.splitlines()) == len(text.splitlines()))
@@ -92,8 +94,10 @@ if len(sys.argv) > 3:
     check("d2: unknown job stops", raises(ar.skip_selected_jobs, text, ["no_such_job"]))
     check("d2: job without the select if stops", raises(ar.skip_selected_jobs, text, ["native"]))
     check("d2: twice stops", raises(ar.skip_selected_jobs, out, ["wasm"]))
+    check("d2: ci without always() stops", raises(ar.skip_selected_jobs, text, ["ci"]))
+    check("d2: a select job with always() stops", raises(ar.skip_selected_jobs, text, ["wasm"], "always()"))
     crlf = text.replace("\n", "\r\n")
-    o2 = ar.skip_selected_jobs(crlf, skip)
+    o2 = ar.skip_selected_jobs(ar.skip_selected_jobs(crlf, skip), always, "always()")
     check("d2: CRLF kept", o2.count("\r\n") == o2.count("\n") and yaml.safe_load(o2) == y)
 else:
     print("skip d2 checks (no d2 clone given)")
