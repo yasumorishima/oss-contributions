@@ -85,8 +85,19 @@ PROJECTS = {
         "sign": True,
         "workflow": "ci.yml",
         "dispatch": True,  # ci.yml runs on push to master only; it is dispatched on the candidate
-        "required_jobs": ["ci", "signed"],
-        "ci_timeout_min": 45,  # runs take 7-11 min
+        # GitHub switched the fork's workflows off "due to the scale of GitHub Actions usage" again on
+        # 2026-11-30. A dispatched ci.yml selects every job (ci/checks.py: workflow_dispatch -> all):
+        # about 20 jobs, wasm 15 min, archives build 9 min plus six smoke runners (macOS, Windows,
+        # windows-11-arm), docker on arm, fuzz, the Windows installer. Whether the merge builds and
+        # passes the tests is `native` (./make.sh ci = go test with the e2e goldens), `signed` and
+        # `windows-imports`; the packaging jobs run again in the upstream PR's own CI. The candidate
+        # gets one CI-only commit that switches them off. The `ci` job (`if: always()`, checks.py verify)
+        # expects the selected jobs and would fail every candidate run, mailing the token's owner, so
+        # it is switched off too; `select` still runs ci/checks_test.py and is required instead.
+        "candidate_skip_jobs": ["archives", "browser", "docker", "fuzz", "wasm", "windows-installer"],
+        "candidate_skip_always_jobs": ["ci"],
+        "required_jobs": ["select", "native", "signed", "windows-imports"],
+        "ci_timeout_min": 45,  # native takes 11-12 min
         "memo": "oss-d2-1578.md",
     },
 }
@@ -189,6 +200,25 @@ def disable_jobs(text: str, jobs: list[str]) -> str:
             raise Stop(f"job {job!r} already has an `if:`")
         eol = lines[i][len(lines[i].rstrip("\r\n")):] or "\n"
         lines.insert(i + 1, "    if: false" + eol)
+    return "".join(lines)
+
+
+def skip_selected_jobs(text: str, jobs: list[str], marker: str = "needs.select.outputs.jobs") -> str:
+    """Replace the one `if:` of each named top-level job with `if: false` (d2's ci.yml, where every
+    optional job already has `if: fromJSON(needs.select.outputs.jobs).<name>` and the aggregator `ci`
+    has `if: always()`). The `if:` must contain `marker`, so an upstream change to it stops here."""
+    lines = text.splitlines(keepends=True)
+    for job in jobs:
+        at = [i for i, ln in enumerate(lines) if ln.rstrip("\r\n") == f"  {job}:"]
+        if len(at) != 1:
+            raise Stop(f"job {job!r} found {len(at)} times in the workflow")
+        i = at[0]
+        end = next((k for k in range(i + 1, len(lines)) if re.match(r"^ {0,2}\S", lines[k])), len(lines))
+        ifs = [k for k in range(i + 1, end) if re.match(r"^    if:", lines[k])]
+        if len(ifs) != 1 or marker not in lines[ifs[0]]:
+            raise Stop(f"job {job!r} does not have exactly one `if:` containing {marker!r}")
+        eol = lines[ifs[0]][len(lines[ifs[0]].rstrip("\r\n")):] or "\n"
+        lines[ifs[0]] = "    if: false" + eol
     return "".join(lines)
 
 
@@ -687,12 +717,19 @@ def resolve(key: str, a) -> str:
             raise Stop(f"result differs from {a.expect_tree_of}")
 
     ci_sha = head
-    if p.get("candidate_matrix"):
+    if p.get("candidate_matrix") or p.get("candidate_skip_jobs") or p.get("candidate_skip_always_jobs"):
         wf = work / ".github" / "workflows" / p["workflow"]
-        text = narrow_matrix(wf.read_bytes().decode(), p["candidate_matrix"])
-        wf.write_bytes(disable_jobs(text, p.get("candidate_disable_jobs", [])).encode())
-        sh(["git", "commit", "-q", "-am", "CI only: build " + " and ".join(p["candidate_matrix"])
-            + " (this commit never reaches the PR branch)"], cwd=work)
+        text = wf.read_bytes().decode()
+        if p.get("candidate_matrix"):
+            text = disable_jobs(narrow_matrix(text, p["candidate_matrix"]), p.get("candidate_disable_jobs", []))
+            what = "build " + " and ".join(p["candidate_matrix"])
+        else:
+            text = skip_selected_jobs(text, p.get("candidate_skip_jobs", []))
+            text = skip_selected_jobs(text, p.get("candidate_skip_always_jobs", []), "always()")
+            what = "skip " + ", ".join(p.get("candidate_skip_jobs", []) + p.get("candidate_skip_always_jobs", []))
+        wf.write_bytes(text.encode())
+        sh(["git", "commit", "-q", "-am", f"CI only: {what} (this commit never reaches the PR branch)"],
+           cwd=work)
         ci_sha = sh(["git", "rev-parse", "HEAD"], cwd=work).stdout.strip()
         if sh(["git", "rev-parse", f"{ci_sha}^"], cwd=work).stdout.strip() != head:
             raise Stop("the CI-only commit is not a child of the merge")
@@ -706,7 +743,7 @@ def resolve(key: str, a) -> str:
         if WORKFLOW_PUSH_REFUSED.search(r.stderr):
             raise Stop("GitHub refused the CI-only commit because FORK_ADMIN_PAT may not change workflow "
                        "files: give the token the `workflow` scope (classic) or Workflows: Read and write "
-                       "(fine-grained) for yasumorishima/gyroflow, then re-run")
+                       f"(fine-grained) for {p['fork']}, then re-run")
         raise Stop(f"pushing the candidate exited {r.returncode}")
     try:
         if p.get("sign"):
