@@ -1,6 +1,6 @@
 """Check the guards added for the fork switch-off and transient cargo failures.
 
-    python3 scripts/test_guards.py scripts <clone of yasumorishima/gyroflow>
+    python3 scripts/test_guards.py scripts <clone of yasumorishima/gyroflow> [<clone of yasumorishima/d2>]
 """
 import subprocess
 import sys
@@ -73,6 +73,30 @@ for rev in ("510196e", "b90f654"):
     check(f"{rev}: job with an if stops", raises(ar.disable_jobs, text, ["winget_release"]))
 
 check("no matrix at all stops", raises(ar.narrow_matrix, "on: push\njobs: {}\n", ["linux"]))
+
+# d2's ci.yml on the PR branch: the CI-only commit switches the packaging jobs off and nothing else.
+if len(sys.argv) > 3:
+    d2 = sys.argv[3]
+    skip = ar.PROJECTS["d2"]["candidate_skip_jobs"]
+    text = subprocess.run(["git", "show", "HEAD:.github/workflows/ci.yml"], cwd=d2,
+                          capture_output=True, check=True).stdout.decode()
+    out = ar.skip_selected_jobs(text, skip)
+    y, full = yaml.safe_load(out), yaml.safe_load(text)
+    check("d2: skipped jobs are off", all(y["jobs"][j]["if"] is False for j in skip))
+    for j in skip:
+        full["jobs"][j]["if"] = False
+    check("d2: CI-only edit changes nothing else", y == full)
+    check("d2: same number of lines", len(out.splitlines()) == len(text.splitlines()))
+    check("d2: required jobs still run", all("if" not in y["jobs"][j] for j in ar.PROJECTS["d2"]["required_jobs"]))
+    check("d2: required jobs exist", all(j in y["jobs"] for j in ar.PROJECTS["d2"]["required_jobs"]))
+    check("d2: unknown job stops", raises(ar.skip_selected_jobs, text, ["no_such_job"]))
+    check("d2: job without the select if stops", raises(ar.skip_selected_jobs, text, ["native"]))
+    check("d2: twice stops", raises(ar.skip_selected_jobs, out, ["wasm"]))
+    crlf = text.replace("\n", "\r\n")
+    o2 = ar.skip_selected_jobs(crlf, skip)
+    check("d2: CRLF kept", o2.count("\r\n") == o2.count("\n") and yaml.safe_load(o2) == y)
+else:
+    print("skip d2 checks (no d2 clone given)")
 
 # cargo stderr of 2026-10-16 (transient) and of a real version conflict (not transient).
 yanked = ("error: failed to select a version for the requirement `zip = \"^7.2.0\"`\n"
