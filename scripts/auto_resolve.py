@@ -77,10 +77,12 @@ PROJECTS = {
         "upstream_branch": "master",
         # Resolved by hand on 2026-07-29 (txtar.txt), 09-08 and 10-12 (next.md): upstream's file plus
         # the lines this PR added. "section": back under the same changelog heading; "end": at the end.
-        # Code conflicts (08-07 d2layouts.go, 09-06 d2svg.go) stop here.
-        "append_files": {"ci/release/changelogs/next.md": "section", "e2etests/txtar.txt": "end"},
+        # Code conflicts (08-07 d2layouts.go, 09-06 d2svg.go) stop here. Upstream removed e2etests/
+        # (5beb8f0a8, 2026-11-29, now gitignored); the PR's cycle cases left with it on 11-30 and
+        # d2layouts/d2cycle/compile_test.go compiles a cycle end to end instead.
+        "append_files": {"ci/release/changelogs/next.md": "section"},
         "must_contain": [("d2layouts/d2cycle/layout.go", "func clipToShapeBorder"),
-                         ("e2etests/txtar.txt", "-- cycle-diagram --")],
+                         ("d2layouts/d2cycle/compile_test.go", "func TestCompiledCycle")],
         # CONTRIBUTING: "Please sign your commits"; the `signed` job fails on any unsigned commit.
         "sign": True,
         "workflow": "ci.yml",
