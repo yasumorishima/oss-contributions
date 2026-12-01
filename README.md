@@ -525,6 +525,8 @@ Video stabilization using gyroscope data
 | 2 | [#1143](https://github.com/gyroflow/gyroflow/pull/1143) | Merged | Implement AI-based optical flow (gmflow) for #45 |
 | 1 | [#1141](https://github.com/gyroflow/gyroflow/pull/1141) | Open | Import lens profiles from Lensfun database (#150) |
 
+Model weights used by #1143: [gyroflow-models](https://github.com/yasumorishima/gyroflow-models)
+
 ### [hoodie/notify-rust](https://github.com/hoodie/notify-rust)
 
 ☝️send desktop notifications from your Rust app.
