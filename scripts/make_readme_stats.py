@@ -1,6 +1,7 @@
 """Draw the "at a glance" card at the top of README.md from its Summary table.
 
-Writes assets/readme/stats-light.svg and stats-dark.svg. The weekly
+Writes assets/readme/stats-{light,dark}.svg (English, for README.md) and
+stats-{light,dark}-ja.svg (Japanese, for README.ja.md). The weekly
 refresh-contributions workflow runs this right after record_pr.py, so the
 numbers in the picture always match the table below it.
 """
@@ -36,7 +37,33 @@ THEMES = {
     },
 }
 
-FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+FONT = (
+    "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, "
+    "'Hiragino Sans', 'Yu Gothic', Meiryo, 'Noto Sans JP', sans-serif"
+)
+
+TEXT = {
+    "en": {
+        "tiles": [
+            ("changes proposed", "pull requests"),
+            ("accepted by the projects", "merged"),
+            ("of proposals accepted", "merge rate"),
+            ("public projects", "repositories"),
+        ],
+        "chart": "Merged pull requests by project (top {n})",
+        "title": "OSS contributions at a glance",
+    },
+    "ja": {
+        "tiles": [
+            ("出した改善の提案", "プルリクエスト"),
+            ("プロジェクトに採用", "マージ"),
+            ("提案が採用された割合", "採用率"),
+            ("公開プロジェクト", "リポジトリ"),
+        ],
+        "chart": "プロジェクトごとの採用数（上位 {n}）",
+        "title": "OSS 貢献のまとめ",
+    },
+}
 TOP_N = 8
 
 
@@ -71,22 +98,19 @@ def read_summary(text: str) -> tuple[list[tuple[str, int]], dict[str, int], int]
     return top, totals, rows
 
 
-def svg(theme: dict[str, str], top, totals, projects: int) -> str:
+def svg(theme: dict[str, str], top, totals, projects: int, lang: str = "en") -> str:
+    t = TEXT[lang]
     w, h = 880, 400
     rate = round(100 * totals["merged"] / totals["prs"]) if totals["prs"] else 0
-    tiles = [
-        (str(totals["prs"]), "changes proposed", "pull requests"),
-        (str(totals["merged"]), "accepted by the projects", "merged"),
-        (f"{rate}%", "of proposals accepted", "merge rate"),
-        (str(projects), "public projects", "repositories"),
-    ]
+    bigs = [str(totals["prs"]), str(totals["merged"]), f"{rate}%", str(projects)]
+    tiles = [(b, l1, l2) for b, (l1, l2) in zip(bigs, t["tiles"])]
     p = []
     p.append(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
         f'viewBox="0 0 {w} {h}" role="img" aria-labelledby="t d">'
     )
     p.append(
-        f'<title id="t">OSS contributions at a glance</title>'
+        f'<title id="t">{t["title"]}</title>'
         f'<desc id="d">{totals["prs"]} pull requests, {totals["merged"]} merged, '
         f'across {projects} repositories. Top project by merged pull requests: '
         f'{escape(top[0][0])} with {top[0][1]}.</desc>'
@@ -111,7 +135,7 @@ def svg(theme: dict[str, str], top, totals, projects: int) -> str:
     p.append(
         f'<line x1="24" y1="134" x2="{w - 24}" y2="134" stroke="{theme["grid"]}"/>'
         f'<text x="24" y="164" font-size="15" font-weight="600" fill="{theme["text"]}">'
-        f"Merged pull requests by project (top {len(top)})</text>"
+        f'{t["chart"].format(n=len(top))}</text>'
     )
     label_w, x0, x1 = 210, 24 + 210, w - 70
     vmax = max(v for _, v in top) or 1
@@ -134,10 +158,11 @@ def svg(theme: dict[str, str], top, totals, projects: int) -> str:
 def main() -> None:
     top, totals, projects = read_summary(README.read_text(encoding="utf-8"))
     OUT.mkdir(parents=True, exist_ok=True)
-    for mode, theme in THEMES.items():
-        (OUT / f"stats-{mode}.svg").write_text(
-            svg(theme, top, totals, projects), encoding="utf-8"
-        )
+    for lang, suffix in (("en", ""), ("ja", "-ja")):
+        for mode, theme in THEMES.items():
+            (OUT / f"stats-{mode}{suffix}.svg").write_text(
+                svg(theme, top, totals, projects, lang), encoding="utf-8"
+            )
     print(f"stats: {totals}, {projects} repositories, top={top[0]}")
 
 
