@@ -1,6 +1,62 @@
 # OSS Contributions
 
-My open source contribution history across various projects.
+**In one sentence:** I improve free, public software that anyone in the world can use, and the people who run each project review my changes and accept them into their software.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/stats-dark.svg">
+  <img alt="At a glance: pull requests proposed, merged, merge rate, repositories, and merged pull requests by project" src="assets/readme/stats-light.svg">
+</picture>
+
+<sub>The picture is redrawn every Monday from the Summary table below.</sub>
+
+## What is this page? (no coding knowledge needed)
+
+**Open-source software** is software whose source code is public. Anyone can read it, use it for free, and suggest improvements. Large parts of the internet, science and government services run on it, from Google's and NASA's research tools to the data library pandas.
+
+Anyone can suggest a change, but nothing goes in by itself. The people who look after each project (its **maintainers**) read every proposal, ask questions, and accept only what they agree with. So each "merged" line on this page is a change that someone else checked and chose to keep.
+
+<img src="assets/readme/how-it-works.gif" alt="Animation of the five steps: find a problem, fix it, propose it as a pull request, review by the maintainers, merged" width="880">
+
+## Highlights
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="assets/readme/card-mathcat.svg" alt="Illustration: a math formula turned into speech" width="100%"><br>
+<b><a href="https://github.com/daisy/MathCAT">MathCAT</a>: math for blind readers, in Japanese</b><br>
+MathCAT lets screen readers speak math formulas aloud. I wrote and checked the Japanese reading rules, symbol by symbol, in more than 100 merged pull requests.
+</td>
+<td width="50%" valign="top">
+<img src="assets/readme/card-gyroflow.svg" alt="Illustration: shaky video frames become steady" width="100%"><br>
+<b><a href="https://github.com/gyroflow/gyroflow">Gyroflow</a>: steadier video</b><br>
+Gyroflow smooths shaky footage from action cameras and drones. I added an AI method that measures how the picture moves from frame to frame (<a href="https://github.com/gyroflow/gyroflow/pull/1143">#1143</a>), a task the project had posted with a cash reward.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="assets/kouchou-ai-885/shell-report-detail.png" alt="Screenshot of a Kouchou AI report page summarizing 9,568 public comments" width="100%"><br>
+<b><a href="https://github.com/digitaldemocracy2030/kouchou-ai">Kouchou AI</a>: listening to thousands of voices</b><br>
+Kouchou AI groups thousands of public comments into a readable report. I added a way to publish the report viewer as plain files, with no server to run (<a href="https://github.com/digitaldemocracy2030/kouchou-ai/pull/935">#935</a>). The screenshot is that build.
+</td>
+<td width="50%" valign="top">
+<img src="assets/readme/card-quake.svg" alt="Illustration: a map with volcanoes, rivers and tsunami forecast points" width="100%"><br>
+<b><a href="https://github.com/ingen084/KyoshinEewViewerIngen">KyoshinEewViewer</a>: disaster information on a map</b><br>
+A live earthquake early-warning viewer for Japan. I added map layers for volcanoes, rivers with flood forecasts, and tsunami forecast points in the north-west Pacific.
+</td>
+</tr>
+</table>
+
+Other projects include [OpenFisca-Japan](https://github.com/project-inclusive/OpenFisca-Japan) (a calculator that shows which public support a household may receive; I added six programs), [Optuna](https://github.com/optuna/optuna), [pandas](https://github.com/pandas-dev/pandas), and tools from Google, NASA, Apache and LINE. Every one is listed below.
+
+## Words used below
+
+- **PR (pull request)**: one proposed change.
+- **Merged**: accepted into the project.
+- **Open**: still being reviewed.
+- **Closed**: not accepted, or replaced by another PR.
+- **Bounty**: a task that a project or its sponsors pay a reward for.
+
+Below is the full record, project by project. It is updated automatically every Monday.
 
 ## Bounty discovery tools
 
