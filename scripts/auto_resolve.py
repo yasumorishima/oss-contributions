@@ -16,6 +16,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import tomllib
 import urllib.parse
@@ -494,6 +495,99 @@ def reapply(f: str, mode: str, base: str, ours: str, theirs: str) -> str:
     return "\n".join(t)
 
 
+# One `name = value` line of a TOML table (a Cargo.toml dependency). Comments, headers and blank lines
+# do not match, so a hunk holding them stops.
+KEY_LINE = re.compile(r'^[ \t]*(?:"([^"\r\n]+)"|([A-Za-z0-9_.-]+))[ \t]*=')
+
+
+def keyed_hunk(f: str, sec: dict[str, list[str]]) -> list[str]:
+    """Merge one conflict hunk whose lines are all `name = value`, name by name: a side that left a name
+    as it was in the base takes the other side's line (or its removal). Upstream's order is kept and the
+    PR's new names go after the name they followed in the PR. Both sides changing one name stops."""
+    def table(lines: list[str], side: str) -> tuple[dict[str, str], list[str]]:
+        d: dict[str, str] = {}
+        for x in lines:
+            m = KEY_LINE.match(x)
+            if not m:
+                raise Stop(f"{f}: a conflicting hunk holds a line that is not `name = value` ({side}): {x.strip()!r}")
+            k = m.group(1) or m.group(2)
+            if k in d:
+                raise Stop(f"{f}: `{k}` appears twice in one conflicting hunk ({side})")
+            d[k] = x
+        return d, list(d)
+
+    b, _ = table(sec["base"], "base")
+    o, o_order = table(sec["ours"], "this PR")
+    t, t_order = table(sec["theirs"], "upstream")
+
+    def same(x: str | None, y: str | None) -> bool:
+        return (x is None) == (y is None) and (x is None or x.rstrip("\r\n") == y.rstrip("\r\n"))
+
+    final: dict[str, str | None] = {}
+    for k in sorted(set(b) | set(o) | set(t)):
+        if same(o.get(k), b.get(k)):
+            final[k] = t.get(k)
+        elif same(t.get(k), b.get(k)) or same(o.get(k), t.get(k)):
+            final[k] = o.get(k)
+        else:
+            raise Stop(f"{f}: both this PR and upstream changed `{k}`")
+    keys = [k for k in t_order if final[k] is not None]
+    for i, k in enumerate(o_order):
+        if final[k] is None or k in keys:
+            continue
+        prev = next((o_order[j] for j in range(i - 1, -1, -1) if o_order[j] in keys), None)
+        keys.insert(keys.index(prev) + 1 if prev else 0, k)
+    return [final[k] for k in keys]
+
+
+def keyed_merge(f: str, base: str, ours: str, theirs: str) -> str:
+    """f merged with `git merge-file --diff3`, each conflicting hunk resolved by keyed_hunk(). Texts are
+    exact (CRLF kept): read them with blob(), not sh(), whose text mode turns CRLF into LF."""
+    with tempfile.TemporaryDirectory() as d:
+        paths = []
+        for n, text in (("ours", ours), ("base", base), ("theirs", theirs)):
+            (Path(d) / n).write_bytes(text.encode())
+            paths.append(str(Path(d) / n))
+        r = subprocess.run(["git", "merge-file", "-p", "--diff3", "-L", "ours", "-L", "base", "-L", "theirs",
+                            *paths], capture_output=True)
+    if r.returncode < 0 or r.returncode >= 128:
+        raise Stop(f"{f}: git merge-file exited {r.returncode}: {r.stderr.decode(errors='replace')[-300:]}")
+    out: list[str] = []
+    state, sec = None, {"ours": [], "base": [], "theirs": []}
+    for line in r.stdout.decode().splitlines(keepends=True):
+        s = line.rstrip("\r\n")
+        if state is None and s.startswith("<<<<<<< "):
+            state, sec = "ours", {"ours": [], "base": [], "theirs": []}
+        elif state == "ours" and s.startswith("||||||| "):
+            state = "base"
+        elif state == "base" and s == "=======":
+            state = "theirs"
+        elif state == "theirs" and s.startswith(">>>>>>> "):
+            out += keyed_hunk(f, sec)
+            state = None
+        elif state is None:
+            out.append(line)
+        else:
+            sec[state].append(line)
+    if state is not None:
+        raise Stop(f"{f}: git merge-file left an unterminated conflict")
+    res = "".join(out)
+    if re.search(r"^(<<<<<<<|\|\|\|\|\|\|\||=======|>>>>>>>)( |\r?$)", res, re.M):
+        raise Stop(f"{f}: a conflict marker is left after the keyed merge")
+    crlf = theirs.count("\r\n") == theirs.count("\n") and "\n" in theirs
+    if crlf and res.count("\r\n") != res.count("\n"):
+        raise Stop(f"{f}: the keyed merge mixed line endings in a CRLF file")
+    return res
+
+
+def blob(work: Path, rev: str, f: str) -> str:
+    """f at rev, byte for byte (CRLF kept)."""
+    r = subprocess.run(["git", "show", f"{rev}:{f}"], cwd=work, capture_output=True)
+    if r.returncode != 0:
+        raise Stop(f"`git show {rev}:{f}` exited {r.returncode}")
+    return r.stdout.decode()
+
+
 def setup_signing(work: Path) -> None:
     """Commits are signed with the key in SIGNING_KEY_FILE (an SSH key registered for signing)."""
     key = os.environ.get("SIGNING_KEY_FILE", "")
@@ -645,13 +739,21 @@ def resolve(key: str, a) -> str:
     if merged.returncode != 0 and not conflicted:
         raise Stop("git merge failed without listing conflicted files")
     lockfiles, appends = p.get("lockfiles", {}), p.get("append_files", {})
-    other = conflicted - set(lockfiles) - set(appends)
+    # Cargo.toml: upstream bumps a dependency next to one this PR added (gyroflow#1141, resolved by hand
+    # 2026-12-03 the same way): merged name by name, see keyed_hunk().
+    keyed = {f for f in conflicted if Path(f).name == "Cargo.toml"} - set(appends)
+    other = conflicted - set(lockfiles) - set(appends) - keyed
     if other:
         raise Stop(f"conflicts of a kind not resolved here need a person: {sorted(other)} "
                    f"(also conflicted: {sorted(conflicted - other)})")
     for f in sorted(conflicted & set(appends)):
-        show = lambda rev: sh(["git", "show", f"{rev}:{f}"], cwd=work).stdout  # noqa: E731
-        (work / f).write_text(reapply(f, appends[f], show(base), show(start), show(upstream_sha)))
+        show = lambda rev: blob(work, rev, f)  # noqa: E731
+        (work / f).write_bytes(reapply(f, appends[f], show(base), show(start), show(upstream_sha)).encode())
+        sh(["git", "add", "--", f], cwd=work)
+    for f in sorted(keyed):
+        (work / f).write_bytes(keyed_merge(f, blob(work, base, f), blob(work, start, f),
+                                           blob(work, upstream_sha, f)).encode())
+        print(f"{f}: merged name by name", flush=True)
         sh(["git", "add", "--", f], cwd=work)
     carry_tried = [False]
 
