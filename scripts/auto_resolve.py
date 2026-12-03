@@ -68,6 +68,10 @@ PROJECTS = {
         "cancel_pr_branch_run": True,
         "required_jobs": ["Gyroflow for linux", "Gyroflow for windows"],
         "ci_timeout_min": 70,  # runs take 20-35 min; a re-run gets one more hour
+        # 2026-12-03 dry run: the merge matched the hand merge and passed cargo check/test, but the fork's
+        # linux and windows builds stopped at `just mdk`: MDK's nightly ABI headers were newer than its SDK
+        # (the same tree had built in the upstream PR's CI an hour earlier). Retried, not reported at once.
+        "ci_transient": [r"\[mdk\] the MDK ABI headers and SDK are from different nightly builds"],
         "memo": "oss-gyroflow.md",
     },
     "d2": {
@@ -681,7 +685,15 @@ def wait_ci(p: dict, sha: str, candidate: str) -> str:
         sh(["gh", "api", "-X", "POST", f"repos/{p['fork']}/actions/runs/{run['id']}/rerun-failed-jobs"])
         time.sleep(30)
         run = wait_run(p, sha, run["id"], deadline + 60 * 60, run.get("run_attempt", 1) + 1)
-    raise Stop(f"fork CI {run['html_url']} did not build the merge (after one re-run): {bad}")
+    msg = f"fork CI {run['html_url']} did not build the merge (after one re-run): {bad}"
+    # A failure that a project names as outside the merge (an upstream nightly out of step) is retried by
+    # the next scheduled runs before anyone is asked; the merge itself is never pushed unbuilt.
+    if p.get("ci_transient"):
+        log = sh(["gh", "run", "view", str(run["id"]), "--repo", p["fork"], "--log-failed"], check=False).stdout
+        hit = next((m.group(0) for rx in p["ci_transient"] for m in [re.search(rx, log)] if m), None)
+        if hit:
+            raise Transient(f"{msg}; the log says {hit!r}")
+    raise Stop(msg)
 
 
 def report(p: dict, key: str, ok: bool, text: str, closing: str = "自動で解消しました") -> None:

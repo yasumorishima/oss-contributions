@@ -89,5 +89,27 @@ B = '[d]\na = "1"\n\n\n\nz = "1"\n'
 check("clean merge passes through", ar.keyed_merge("Cargo.toml", B, B.replace('a = "1"', 'a = "2"'),
       B.replace('z = "1"', 'z = "2"')) == '[d]\na = "2"\n\n\n\nz = "2"\n')
 
+# 4. wait_ci: a failed fork CI is Transient only when its log names an outside cause the project lists
+import types  # noqa: E402
+
+p = dict(ar.PROJECTS["gyroflow"], ci_timeout_min=1)
+run = {"id": 1, "html_url": "u", "status": "completed", "run_attempt": 2}
+real = (ar.wait_run, ar.gh_json, ar.sh, ar.time.sleep)
+ar.wait_run = lambda *a, **k: run
+ar.gh_json = lambda path, **k: {"jobs": [{"name": n, "conclusion": "failure"} for n in p["required_jobs"]]}
+ar.time.sleep = lambda s: None
+for name, log, want in [
+        ("MDK nightly mismatch is transient", "x\n[mdk] the MDK ABI headers and SDK are from different nightly "
+         "builds (by upload time ...)\nerror: recipe `mdk` failed\n", ar.Transient),
+        ("a compile error is not", "error[E0425]: cannot find value `x` in this scope\n", ar.Stop)]:
+    ar.sh = lambda cmd, cwd=None, check=True, env=None, _log=log: types.SimpleNamespace(
+        stdout=_log if cmd[:3] == ["gh", "run", "view"] else "", stderr="", returncode=0)
+    try:
+        ar.wait_ci(p, "0" * 40, "auto-merge/x")
+        check(name, False, "returned")
+    except ar.Stop as e:
+        check(name, type(e) is want, f"{type(e).__name__}: {e}")
+ar.wait_run, ar.gh_json, ar.sh, ar.time.sleep = real
+
 print(f"{fails} failure(s)")
 sys.exit(1 if fails else 0)
