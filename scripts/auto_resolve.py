@@ -574,9 +574,16 @@ def keyed_merge(f: str, base: str, ours: str, theirs: str) -> str:
     res = "".join(out)
     if re.search(r"^(<<<<<<<|\|\|\|\|\|\|\||=======|>>>>>>>)( |\r?$)", res, re.M):
         raise Stop(f"{f}: a conflict marker is left after the keyed merge")
-    crlf = theirs.count("\r\n") == theirs.count("\n") and "\n" in theirs
-    if crlf and res.count("\r\n") != res.count("\n"):
-        raise Stop(f"{f}: the keyed merge mixed line endings in a CRLF file")
+    # line endings follow upstream's file when it uses one kind throughout
+    if "\n" in theirs and theirs.count("\r\n") in (0, theirs.count("\n")):
+        crlf = theirs.count("\r\n") > 0
+        if res.count("\r\n") != (res.count("\n") if crlf else 0):
+            raise Stop(f"{f}: the keyed merge mixed line endings ({'CRLF' if crlf else 'LF'} upstream)")
+    # a name the PR added in the hunk may also have been added by upstream elsewhere in the table
+    try:
+        tomllib.loads(res)
+    except tomllib.TOMLDecodeError as e:
+        raise Stop(f"{f}: the keyed merge is not valid TOML: {e}") from None
     return res
 
 

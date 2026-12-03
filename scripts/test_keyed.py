@@ -60,6 +60,30 @@ for nl in ("\n", "\r\n"):
     stops(f"a table header in the hunk stops ({nl!r})", B,
           j(*head, 'a = "1"', "[features]", 'c = "1"', 'z = "1"'), T, "not `name = value`")
 
+    stops(f"both add one name with different lines stops ({nl!r})", B,
+          j(*head, 'a = "1"', 'b = "1"', 'c = "1"', 'z = "1"'), j(*head, 'a = "2"', 'b = "9"', 'c = "2"', 'z = "1"'),
+          "both this PR and upstream changed `b`")
+    # both add the same line: kept once
+    check(f"both add the same line ({nl!r})", ar.keyed_merge(
+        "Cargo.toml", B, O, j(*head, 'a = "2"', 'b = "1"', 'c = "2"', 'z = "1"')) ==
+        j(*head, 'a = "2"', 'b = "1"', 'c = "2"', 'z = "1"'))
+    # the PR adds b in the hunk while upstream adds b further down the same table: duplicate key
+    far = ['y%d = "1"' % i for i in range(6)]
+    B3 = j(*head, 'a = "1"', 'c = "1"', *far, 'z = "1"')
+    O3 = j(*head, 'a = "1"', 'b = "1"', 'c = "1"', *far, 'z = "1"')
+    T3 = j(*head, 'a = "2"', 'c = "2"', *far, 'z = "1"', 'b = "2"')
+    stops(f"a name added again outside the hunk stops ({nl!r})", B3, O3, T3, "not valid TOML")
+
+# line endings: upstream LF, the PR's added line CRLF
+stops("a CRLF line in an LF file stops", '[d]\na = "1"\nc = "1"\n', '[d]\na = "1"\nb = "1"\r\nc = "1"\n',
+      '[d]\na = "2"\nc = "2"\n', "mixed line endings")
+# a content line that looks like a marker is never written out
+stops("a marker-like line stops", '[d]\na = "1"\nc = "1"\n', '[d]\na = "1"\n=======\nc = "1"\n',
+      '[d]\na = "2"\nc = "2"\n', "")
+# PR removes a name upstream left alone, next to an upstream bump
+check("the PR's removal is kept", ar.keyed_merge("Cargo.toml", '[d]\na = "1"\nb = "1"\nc = "1"\n',
+      '[d]\na = "1"\nc = "1"\n', '[d]\na = "2"\nb = "1"\nc = "2"\n') == '[d]\na = "2"\nc = "2"\n')
+
 # 3. a clean merge passes through unchanged
 B = '[d]\na = "1"\n\n\n\nz = "1"\n'
 check("clean merge passes through", ar.keyed_merge("Cargo.toml", B, B.replace('a = "1"', 'a = "2"'),
