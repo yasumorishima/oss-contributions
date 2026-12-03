@@ -3,9 +3,11 @@
 Writes, under assets/readme/:
   how-it-works.gif   animation of the five steps of an open-source contribution
   card-*.svg         illustrations for the "Highlights" section
+and the same pictures in Japanese with a -ja suffix, for README.ja.md.
 
 Run by hand after changing a picture: `python scripts/make_readme_art.py`.
-Needs Pillow and the DejaVu Sans font (fonts-dejavu-core).
+Needs Pillow, the DejaVu Sans font (fonts-dejavu-core) and, for the Japanese
+GIF, IPAGothic (fonts-ipafont-gothic).
 """
 
 from __future__ import annotations
@@ -27,6 +29,21 @@ BLUE = (37, 125, 224)
 GREEN = (0, 138, 23)
 PALE = (232, 241, 252)
 
+LANG = "en"
+
+
+def tr(en: str, ja: str) -> str:
+    return ja if LANG == "ja" else en
+
+
+STEPS_JA = [
+    ("見つける", "公開されているソフトに「ここが動かない」「こうしてほしい」\nという報告が出ています。"),
+    ("直す", "自分の手元の写しでプログラムを直し、\nきちんと動くか確かめます。"),
+    ("提案する", "直した内容をプロジェクトに送ります。\nこれをプルリクエスト（PR）と呼びます。"),
+    ("審査", "プロジェクトの管理者が読んで質問し、\n納得してもらえるまで手直しします。"),
+    ("採用", "取り入れてもらえました。このソフトを使う\n世界中の人に、改善が届きます。"),
+]
+
 STEPS = [
     ("Find", "Someone reports a problem or asks for a feature\nin a public project on GitHub."),
     ("Fix", "I change the code on my own copy\nand test that it works."),
@@ -37,6 +54,8 @@ STEPS = [
 
 
 def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
+    if LANG == "ja":
+        return ImageFont.truetype("/usr/share/fonts/opentype/ipafont-gothic/ipagp.ttf", size)
     name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
     return ImageFont.truetype(str(FONT_DIR / name), size)
 
@@ -66,7 +85,8 @@ def frame(active: float) -> Image.Image:
     W, H = 880, 330
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
-    d.text((32, 24), "How an open-source contribution works", font=font(24, True), fill=INK)
+    steps = STEPS_JA if LANG == "ja" else STEPS
+    d.text((32, 24), tr("How an open-source contribution works", "OSS への貢献は、こう進みます"), font=font(24, True), fill=INK)
     xs = [110 + i * 165 for i in range(5)]
     cy, r = 130, 40
     # track
@@ -83,7 +103,7 @@ def frame(active: float) -> Image.Image:
         rr = r + (6 if is_now else 0)
         d.ellipse([x - rr, cy - rr, x + rr, cy + rr], fill=fill, outline=ring, width=4)
         icon(d, i, x, cy, BG if done else MUTED)
-        label = STEPS[i][0]
+        label = steps[i][0]
         f = font(17, is_now)
         tw = d.textlength(label, font=f)
         d.text((x - tw / 2, cy + 56), f"{i + 1}. {label}" if False else label, font=f,
@@ -95,9 +115,9 @@ def frame(active: float) -> Image.Image:
     cap_i = step if step is not None else int(active)
     box = [32, 232, W - 32, 310]
     d.rounded_rectangle(box, radius=10, fill=PALE if cap_i < 4 else (230, 245, 233))
-    d.text((52, 244), f"Step {cap_i + 1} of 5", font=font(14, True),
+    d.text((52, 244), tr(f"Step {cap_i + 1} of 5", f"ステップ {cap_i + 1} / 5"), font=font(14, True),
            fill=GREEN if cap_i == 4 else BLUE)
-    d.multiline_text((52, 264), STEPS[cap_i][1], font=font(16), fill=INK, spacing=4)
+    d.multiline_text((52, 264), steps[cap_i][1], font=font(16), fill=INK, spacing=4)
     return im
 
 
@@ -111,13 +131,17 @@ def make_gif() -> None:
                 frames.append(frame(i + k / 6))
                 durations.append(60)
     pal = [f.convert("P", palette=Image.Palette.ADAPTIVE, colors=64) for f in frames]
-    pal[0].save(OUT / "how-it-works.gif", save_all=True, append_images=pal[1:],
+    pal[0].save(OUT / f"how-it-works{SUFFIX[LANG]}.gif", save_all=True, append_images=pal[1:],
                 duration=durations, loop=0, optimize=True, disposal=1)
 
 
 # ---------------------------------------------------------------- cards (SVG)
 
-FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+FONT = (
+    "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, "
+    "'Hiragino Sans', 'Yu Gothic', Meiryo, 'Noto Sans JP', sans-serif"
+)
+SUFFIX = {"en": "", "ja": "-ja"}
 
 
 def card(body: str, caption: str) -> str:
@@ -148,9 +172,10 @@ def card_mathcat() -> str:
         '<path d="M 262 84 h 14 l 20 -18 v 64 l -20 -18 h -14 z" fill="#257de0"/>'
         + waves
         + '<text x="220" y="186" font-size="15" text-anchor="middle" fill="#191919" '
-        'font-weight="600">Math on a page → spoken Japanese</text>'
+        'font-weight="600">' + tr("Math on a page → spoken Japanese", "画面の数式 → 日本語の音声") + '</text>'
     )
-    return card(body, "For blind and low-vision readers using a screen reader")
+    return card(body, tr("For blind and low-vision readers using a screen reader",
+                         "目の見えない人・見えにくい人の読み上げソフト向け"))
 
 
 def card_gyroflow() -> str:
@@ -170,15 +195,17 @@ def card_gyroflow() -> str:
         '<defs><marker id="b" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">'
         '<path d="M0,0 L8,4 L0,8 z" fill="#666"/></marker></defs>'
         + steady
-        + '<text x="100" y="168" font-size="14" text-anchor="middle" fill="#666">shaky video</text>'
-        '<text x="330" y="168" font-size="14" text-anchor="middle" fill="#666">steady video</text>'
+        + '<text x="100" y="168" font-size="14" text-anchor="middle" fill="#666">' + tr("shaky video", "ぶれた映像") + '</text>'
+        '<text x="330" y="168" font-size="14" text-anchor="middle" fill="#666">' + tr("steady video", "なめらかな映像") + '</text>'
         '<text x="220" y="198" font-size="15" text-anchor="middle" fill="#191919" font-weight="600">'
-        "AI measures how each frame moved</text>"
+        + tr("AI measures how each frame moved", "AI がコマごとの動きを測る") + "</text>"
     )
-    return card(body, "Video stabilization for action cams and drones")
+    return card(body, tr("Video stabilization for action cams and drones",
+                         "アクションカメラやドローンの手ぶれ補正"))
 
 
 def card_quake() -> str:
+    tsu_x = 304 if LANG == "ja" else 290
     body = (
         '<path d="M 70 30 C 120 50 110 100 160 120 S 230 160 300 150 S 380 110 372 50 '
         'C 330 30 250 60 200 42 S 110 20 70 30 z" fill="#e6efe3" stroke="#9bb59a" stroke-width="2"/>'
@@ -193,23 +220,27 @@ def card_quake() -> str:
             for x, y in [(330, 62), (350, 84), (344, 118), (316, 136)]
         )
         + '<path d="M 60 176 l 7 -12 l 7 12 z" fill="#f47230"/>'
-        '<text x="80" y="176" font-size="13" fill="#191919">volcanoes</text>'
+        '<text x="80" y="176" font-size="13" fill="#191919">' + tr("volcanoes", "火山") + '</text>'
         '<path d="M 166 170 h 18" stroke="#257de0" stroke-width="5" stroke-linecap="round"/>'
-        '<text x="192" y="176" font-size="13" fill="#191919">flood rivers</text>'
-        '<circle cx="290" cy="171" r="6" fill="#6a4ce2"/>'
-        '<text x="302" y="176" font-size="13" fill="#191919">tsunami points</text>'
+        '<text x="192" y="176" font-size="13" fill="#191919">' + tr("flood rivers", "洪水予報の河川") + '</text>'
+        + (f'<circle cx="{tsu_x}" cy="171" r="6" fill="#6a4ce2"/>'
+           f'<text x="{tsu_x + 12}" y="176" font-size="13" fill="#191919">') + tr("tsunami points", "津波予報の地点") + '</text>'
         '<text x="220" y="204" font-size="15" text-anchor="middle" fill="#191919" font-weight="600">'
-        "New layers on a live disaster map</text>"
+        + tr("New layers on a live disaster map", "防災マップに新しい情報を表示") + "</text>"
     )
-    return card(body, "Earthquake early-warning viewer for Japan")
+    return card(body, tr("Earthquake early-warning viewer for Japan", "日本の緊急地震速報ビューアー"))
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    make_gif()
-    (OUT / "card-mathcat.svg").write_text(card_mathcat(), encoding="utf-8")
-    (OUT / "card-gyroflow.svg").write_text(card_gyroflow(), encoding="utf-8")
-    (OUT / "card-quake.svg").write_text(card_quake(), encoding="utf-8")
+    global LANG
+    for LANG in ("en", "ja"):
+        sx = SUFFIX[LANG]
+        make_gif()
+        (OUT / f"card-mathcat{sx}.svg").write_text(card_mathcat(), encoding="utf-8")
+        (OUT / f"card-gyroflow{sx}.svg").write_text(card_gyroflow(), encoding="utf-8")
+        (OUT / f"card-quake{sx}.svg").write_text(card_quake(), encoding="utf-8")
+    LANG = "en"
     print("wrote", sorted(p.name for p in OUT.iterdir()))
 
 
