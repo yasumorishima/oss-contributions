@@ -102,8 +102,8 @@ Automated watchers that surface active open-source bounties.
 | [fineract-backoffice-ui](https://github.com/apache/fineract-backoffice-ui) | TypeScript | 1 | 1 | 0 | 0 |
 | [BirdXplorer](https://github.com/codeforjapan/BirdXplorer) | Python | 2 | 2 | 0 | 0 |
 | [mapprint](https://github.com/codeforjapan/mapprint) | SCSS | 4 | 3 | 0 | 1 |
-| [d2](https://github.com/d2lang/d2) | Go | 1 | 0 | 1 | 0 |
-| [MathCAT](https://github.com/daisy/MathCAT) | Rust | 106 | 103 | 2 | 1 |
+| [d2](https://github.com/d2lang/d2) | Unknown | 1 | 0 | 0 | 1 |
+| [MathCAT](https://github.com/daisy/MathCAT) | Rust | 112 | 111 | 0 | 1 |
 | [abr-geocoder](https://github.com/digital-go-jp/abr-geocoder) | TypeScript | 1 | 0 | 0 | 1 |
 | [gyroflow](https://github.com/gyroflow/gyroflow) | Rust | 2 | 1 | 1 | 0 |
 | [notify-rust](https://github.com/hoodie/notify-rust) | Rust | 1 | 0 | 0 | 1 |
@@ -117,10 +117,10 @@ Automated watchers that surface active open-source bounties.
 | [OpenFisca-Japan](https://github.com/project-inclusive/OpenFisca-Japan) | TypeScript | 7 | 6 | 1 | 0 |
 | [musicblocks-v4](https://github.com/sugarlabs/musicblocks-v4) | TypeScript | 1 | 1 | 0 | 0 |
 | [tailcallhq.github.io](https://github.com/tailcallhq/tailcallhq.github.io) | Unknown | 1 | 0 | 0 | 1 |
-| [d2](https://github.com/terrastruct/d2) | Go | 1 | 0 | 1 | 0 |
+| [d2](https://github.com/terrastruct/d2) | Go | 1 | 0 | 0 | 1 |
 | [burn](https://github.com/tracel-ai/burn) | Rust | 1 | 1 | 0 | 0 |
 | [zio](https://github.com/zio/zio) | Unknown | 2 | 0 | 0 | 2 |
-| **Total** | | **218** | **171** | **17** | **30** |
+| **Total** | | **224** | **179** | **13** | **32** |
 
 ## Contributions by Project
 
@@ -449,7 +449,7 @@ D2 is a modern diagram scripting language that turns text to diagrams.
 
 | # | PR | Status | Description |
 |---|---|---|---|
-| 1 | [#2742](https://github.com/d2lang/d2/pull/2742) | Open | shape: cycle - trace arcs to shape borders (close #1578) |
+| 1 | [#2742](https://github.com/d2lang/d2/pull/2742) | Closed | shape: cycle - trace arcs to shape borders (close #1578) |
 
 ### [daisy/MathCAT](https://github.com/daisy/MathCAT)
 
@@ -459,6 +459,12 @@ Work log and to-do for the Japanese translation: [mathcat-ja-notes](https://gith
 
 | # | PR | Status | Description |
 |---|---|---|---|
+| 112 | [#1155](https://github.com/daisy/MathCAT/pull/1155) | Merged | ja: check the elementary math speech and the navigation words |
+| 111 | [#1183](https://github.com/daisy/MathCAT/pull/1183) | Merged | ja: speak derivatives, partial derivatives and integrals (catch up with #938) |
+| 110 | [#1184](https://github.com/daisy/MathCAT/pull/1184) | Merged | ja: read the Roman numeral characters by their value |
+| 109 | [#1185](https://github.com/daisy/MathCAT/pull/1185) | Merged | ja: verify the MathType private-use letters in unicode-full.yaml |
+| 108 | [#1190](https://github.com/daisy/MathCAT/pull/1190) | Merged | ja: verify the compatibility forms at the end of unicode-full.yaml |
+| 107 | [#1191](https://github.com/daisy/MathCAT/pull/1191) | Merged | ja: mark the spell entries in unicode.yaml and unicode-full.yaml as verified |
 | 106 | [#1106](https://github.com/daisy/MathCAT/pull/1106) | Merged | ja: verify the spacing modifier letters (U+02B0-02FF) in unicode-full.yaml |
 | 105 | [#1107](https://github.com/daisy/MathCAT/pull/1107) | Merged | ja: verify the supplemental punctuation (U+2E00-2E3B) in unicode-full.yaml |
 | 104 | [#1108](https://github.com/daisy/MathCAT/pull/1108) | Merged | ja: verify the miscellaneous technical symbols (U+2300-23FF) in unicode-full.yaml |
@@ -469,8 +475,8 @@ Work log and to-do for the Japanese translation: [mathcat-ja-notes](https://gith
 | 99 | [#1116](https://github.com/daisy/MathCAT/pull/1116) | Merged | ja: verify the MathType symbols in U+EF00-EFFF in unicode-full.yaml |
 | 98 | [#1117](https://github.com/daisy/MathCAT/pull/1117) | Merged | ja: verify the private-use symbols in U+F700-F8FF in unicode-full.yaml |
 | 97 | [#1118](https://github.com/daisy/MathCAT/pull/1118) | Merged | ja: verify the CJK brackets and dashes in U+3000-30FF in unicode-full.yaml |
-| 96 | [#1122](https://github.com/daisy/MathCAT/pull/1122) | Open | ja: read ⇒ as ならば |
-| 95 | [#1123](https://github.com/daisy/MathCAT/pull/1123) | Open | ja: read metre units squared and cubed as 平方 and 立方 |
+| 96 | [#1122](https://github.com/daisy/MathCAT/pull/1122) | Merged | ja: read ⇒ as ならば |
+| 95 | [#1123](https://github.com/daisy/MathCAT/pull/1123) | Merged | ja: read metre units squared and cubed as 平方 and 立方 |
 | 94 | [#1076](https://github.com/daisy/MathCAT/pull/1076) | Merged | ja: add the telegraph symbols for months, hours and days |
 | 93 | [#1078](https://github.com/daisy/MathCAT/pull/1078) | Merged | ja: add the circled and parenthesized ideographs and katakana, and verify the enclosed numbers |
 | 92 | [#1084](https://github.com/daisy/MathCAT/pull/1084) | Merged | ja: verify the supplemental math operators (U+2A00-2AFF) in unicode-full.yaml |
@@ -691,7 +697,7 @@ D2 is a modern diagram scripting language that turns text to diagrams.
 
 | # | PR | Status | Description |
 |---|---|---|---|
-| 1 | [#2742](https://github.com/terrastruct/d2/pull/2742) | Open | shape: cycle - trace arcs to shape borders (close #1578) |
+| 1 | [#2742](https://github.com/terrastruct/d2/pull/2742) | Closed | shape: cycle - trace arcs to shape borders (close #1578) |
 
 ### [tracel-ai/burn](https://github.com/tracel-ai/burn)
 
