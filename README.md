@@ -103,7 +103,7 @@ Automated watchers that surface active open-source bounties.
 | [BirdXplorer](https://github.com/codeforjapan/BirdXplorer) | Python | 2 | 2 | 0 | 0 |
 | [mapprint](https://github.com/codeforjapan/mapprint) | SCSS | 4 | 3 | 0 | 1 |
 | [d2](https://github.com/d2lang/d2) | Unknown | 1 | 0 | 0 | 1 |
-| [MathCAT](https://github.com/daisy/MathCAT) | Rust | 112 | 111 | 0 | 1 |
+| [MathCAT](https://github.com/daisy/MathCAT) | Rust | 120 | 118 | 0 | 2 |
 | [abr-geocoder](https://github.com/digital-go-jp/abr-geocoder) | TypeScript | 1 | 0 | 0 | 1 |
 | [gyroflow](https://github.com/gyroflow/gyroflow) | Rust | 2 | 1 | 1 | 0 |
 | [notify-rust](https://github.com/hoodie/notify-rust) | Rust | 1 | 0 | 0 | 1 |
@@ -120,7 +120,7 @@ Automated watchers that surface active open-source bounties.
 | [d2](https://github.com/terrastruct/d2) | Go | 1 | 0 | 0 | 1 |
 | [burn](https://github.com/tracel-ai/burn) | Rust | 1 | 1 | 0 | 0 |
 | [zio](https://github.com/zio/zio) | Unknown | 2 | 0 | 0 | 2 |
-| **Total** | | **224** | **179** | **13** | **32** |
+| **Total** | | **232** | **186** | **13** | **33** |
 
 ## Contributions by Project
 
@@ -459,6 +459,14 @@ Work log and to-do for the Japanese translation: [mathcat-ja-notes](https://gith
 
 | # | PR | Status | Description |
 |---|---|---|---|
+| 120 | [#1200](https://github.com/daisy/MathCAT/pull/1200) | Merged | ja: mark the spell entries in ClearSpeak_Rules.yaml and general.yaml as verified |
+| 119 | [#1201](https://github.com/daisy/MathCAT/pull/1201) | Merged | ja: say バツじるし for a menclose crossed out both ways |
+| 118 | [#1205](https://github.com/daisy/MathCAT/pull/1205) | Closed | ja: say the value of ASCII Roman numerals, like U+2160-217F |
+| 117 | [#1214](https://github.com/daisy/MathCAT/pull/1214) | Merged | ja: say 式 for a compound base of munder/mover, not 数量 |
+| 116 | [#1225](https://github.com/daisy/MathCAT/pull/1225) | Merged | ja: say the parentheses of (fg)(x) (catch up with #1188) |
+| 115 | [#1241](https://github.com/daisy/MathCAT/pull/1241) | Merged | ja: verify the black circled letters word in unicode-full.yaml |
+| 114 | [#1243](https://github.com/daisy/MathCAT/pull/1243) | Merged | ja: read ㏍ as ケーケー and ㍺ as 国際単位 |
+| 113 | [#1246](https://github.com/daisy/MathCAT/pull/1246) | Merged | ja: say プランク定数 for the planck-constant intent, and verify ℎ |
 | 112 | [#1155](https://github.com/daisy/MathCAT/pull/1155) | Merged | ja: check the elementary math speech and the navigation words |
 | 111 | [#1183](https://github.com/daisy/MathCAT/pull/1183) | Merged | ja: speak derivatives, partial derivatives and integrals (catch up with #938) |
 | 110 | [#1184](https://github.com/daisy/MathCAT/pull/1184) | Merged | ja: read the Roman numeral characters by their value |
