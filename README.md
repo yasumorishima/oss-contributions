@@ -103,7 +103,7 @@ Automated watchers that surface active open-source bounties.
 | [BirdXplorer](https://github.com/codeforjapan/BirdXplorer) | Python | 2 | 2 | 0 | 0 |
 | [mapprint](https://github.com/codeforjapan/mapprint) | SCSS | 4 | 3 | 0 | 1 |
 | [d2](https://github.com/d2lang/d2) | Unknown | 1 | 0 | 0 | 1 |
-| [MathCAT](https://github.com/daisy/MathCAT) | Rust | 120 | 118 | 0 | 2 |
+| [MathCAT](https://github.com/daisy/MathCAT) | Rust | 122 | 120 | 0 | 2 |
 | [abr-geocoder](https://github.com/digital-go-jp/abr-geocoder) | TypeScript | 1 | 0 | 0 | 1 |
 | [gyroflow](https://github.com/gyroflow/gyroflow) | Rust | 2 | 1 | 1 | 0 |
 | [notify-rust](https://github.com/hoodie/notify-rust) | Rust | 1 | 0 | 0 | 1 |
@@ -120,7 +120,7 @@ Automated watchers that surface active open-source bounties.
 | [d2](https://github.com/terrastruct/d2) | Go | 1 | 0 | 0 | 1 |
 | [burn](https://github.com/tracel-ai/burn) | Rust | 1 | 1 | 0 | 0 |
 | [zio](https://github.com/zio/zio) | Unknown | 2 | 0 | 0 | 2 |
-| **Total** | | **232** | **186** | **13** | **33** |
+| **Total** | | **234** | **188** | **13** | **33** |
 
 ## Contributions by Project
 
@@ -459,6 +459,8 @@ Work log and to-do for the Japanese translation: [mathcat-ja-notes](https://gith
 
 | # | PR | Status | Description |
 |---|---|---|---|
+| 122 | [#1289](https://github.com/daisy/MathCAT/pull/1289) | Merged | ja: speak arcsin, arcsinh, ... written as <mi> text |
+| 121 | [#1305](https://github.com/daisy/MathCAT/pull/1305) | Merged | ja: read cosec, cotan, tang, ... like csc, cot, tan, ... |
 | 120 | [#1200](https://github.com/daisy/MathCAT/pull/1200) | Merged | ja: mark the spell entries in ClearSpeak_Rules.yaml and general.yaml as verified |
 | 119 | [#1201](https://github.com/daisy/MathCAT/pull/1201) | Merged | ja: say バツじるし for a menclose crossed out both ways |
 | 118 | [#1205](https://github.com/daisy/MathCAT/pull/1205) | Closed | ja: say the value of ASCII Roman numerals, like U+2160-217F |
