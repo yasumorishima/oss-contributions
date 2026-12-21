@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" role="img" aria-labelledby="t d">
-<title id="t">OSS contributions at a glance</title><desc id="d">234 pull requests, 188 merged, across 49 repositories. Top project by merged pull requests: MathCAT with 120.</desc>
+<title id="t">OSS contributions at a glance</title><desc id="d">243 pull requests, 196 merged, across 49 repositories. Top project by merged pull requests: MathCAT with 128.</desc>
 <rect x="0.5" y="0.5" width="879" height="399" rx="12" fill="#0d1117" stroke="#30363d"/>
 <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, 'Hiragino Sans', 'Yu Gothic', Meiryo, 'Noto Sans JP', sans-serif">
-<text x="24" y="66" font-size="40" font-weight="700" fill="#efefef">234</text><text x="24" y="92" font-size="14" fill="#efefef">changes proposed</text><text x="24" y="110" font-size="12" fill="#9c9c9c">pull requests</text>
-<text x="236" y="66" font-size="40" font-weight="700" fill="#0aac23">188</text><text x="236" y="92" font-size="14" fill="#efefef">accepted by the projects</text><text x="236" y="110" font-size="12" fill="#9c9c9c">merged</text>
-<text x="448" y="66" font-size="40" font-weight="700" fill="#efefef">80%</text><text x="448" y="92" font-size="14" fill="#efefef">of proposals accepted</text><text x="448" y="110" font-size="12" fill="#9c9c9c">merge rate</text>
+<text x="24" y="66" font-size="40" font-weight="700" fill="#efefef">243</text><text x="24" y="92" font-size="14" fill="#efefef">changes proposed</text><text x="24" y="110" font-size="12" fill="#9c9c9c">pull requests</text>
+<text x="236" y="66" font-size="40" font-weight="700" fill="#0aac23">196</text><text x="236" y="92" font-size="14" fill="#efefef">accepted by the projects</text><text x="236" y="110" font-size="12" fill="#9c9c9c">merged</text>
+<text x="448" y="66" font-size="40" font-weight="700" fill="#efefef">81%</text><text x="448" y="92" font-size="14" fill="#efefef">of proposals accepted</text><text x="448" y="110" font-size="12" fill="#9c9c9c">merge rate</text>
 <text x="660" y="66" font-size="40" font-weight="700" fill="#efefef">49</text><text x="660" y="92" font-size="14" fill="#efefef">public projects</text><text x="660" y="110" font-size="12" fill="#9c9c9c">repositories</text>
 <line x1="24" y1="134" x2="856" y2="134" stroke="#2a2f36"/><text x="24" y="164" font-size="15" font-weight="600" fill="#efefef">Merged pull requests by project (top 8)</text>
-<text x="224" y="197" font-size="13" text-anchor="end" fill="#efefef">MathCAT</text><rect x="234" y="185" width="576.0" height="16" rx="4" fill="#338ced"/><text x="818.0" y="197" font-size="13" fill="#9c9c9c">120</text>
-<text x="224" y="223" font-size="13" text-anchor="end" fill="#efefef">action-board</text><rect x="234" y="211" width="57.6" height="16" rx="4" fill="#338ced"/><text x="299.6" y="223" font-size="13" fill="#9c9c9c">12</text>
-<text x="224" y="249" font-size="13" text-anchor="end" fill="#efefef">optuna</text><rect x="234" y="237" width="33.6" height="16" rx="4" fill="#338ced"/><text x="275.6" y="249" font-size="13" fill="#9c9c9c">7</text>
-<text x="224" y="275" font-size="13" text-anchor="end" fill="#efefef">OpenFisca-Japan</text><rect x="234" y="263" width="28.8" height="16" rx="4" fill="#338ced"/><text x="270.8" y="275" font-size="13" fill="#9c9c9c">6</text>
-<text x="224" y="301" font-size="13" text-anchor="end" fill="#efefef">kouchou-ai</text><rect x="234" y="289" width="24.0" height="16" rx="4" fill="#338ced"/><text x="266.0" y="301" font-size="13" fill="#9c9c9c">5</text>
-<text x="224" y="327" font-size="13" text-anchor="end" fill="#efefef">KyoshinEewViewerIngen</text><rect x="234" y="315" width="14.4" height="16" rx="4" fill="#338ced"/><text x="256.4" y="327" font-size="13" fill="#9c9c9c">3</text>
-<text x="224" y="353" font-size="13" text-anchor="end" fill="#efefef">mapprint</text><rect x="234" y="341" width="14.4" height="16" rx="4" fill="#338ced"/><text x="256.4" y="353" font-size="13" fill="#9c9c9c">3</text>
-<text x="224" y="379" font-size="13" text-anchor="end" fill="#efefef">optunahub-registry</text><rect x="234" y="367" width="14.4" height="16" rx="4" fill="#338ced"/><text x="256.4" y="379" font-size="13" fill="#9c9c9c">3</text>
+<text x="224" y="197" font-size="13" text-anchor="end" fill="#efefef">MathCAT</text><rect x="234" y="185" width="576.0" height="16" rx="4" fill="#338ced"/><text x="818.0" y="197" font-size="13" fill="#9c9c9c">128</text>
+<text x="224" y="223" font-size="13" text-anchor="end" fill="#efefef">action-board</text><rect x="234" y="211" width="54.0" height="16" rx="4" fill="#338ced"/><text x="296.0" y="223" font-size="13" fill="#9c9c9c">12</text>
+<text x="224" y="249" font-size="13" text-anchor="end" fill="#efefef">optuna</text><rect x="234" y="237" width="31.5" height="16" rx="4" fill="#338ced"/><text x="273.5" y="249" font-size="13" fill="#9c9c9c">7</text>
+<text x="224" y="275" font-size="13" text-anchor="end" fill="#efefef">OpenFisca-Japan</text><rect x="234" y="263" width="27.0" height="16" rx="4" fill="#338ced"/><text x="269.0" y="275" font-size="13" fill="#9c9c9c">6</text>
+<text x="224" y="301" font-size="13" text-anchor="end" fill="#efefef">kouchou-ai</text><rect x="234" y="289" width="22.5" height="16" rx="4" fill="#338ced"/><text x="264.5" y="301" font-size="13" fill="#9c9c9c">5</text>
+<text x="224" y="327" font-size="13" text-anchor="end" fill="#efefef">KyoshinEewViewerIngen</text><rect x="234" y="315" width="13.5" height="16" rx="4" fill="#338ced"/><text x="255.5" y="327" font-size="13" fill="#9c9c9c">3</text>
+<text x="224" y="353" font-size="13" text-anchor="end" fill="#efefef">mapprint</text><rect x="234" y="341" width="13.5" height="16" rx="4" fill="#338ced"/><text x="255.5" y="353" font-size="13" fill="#9c9c9c">3</text>
+<text x="224" y="379" font-size="13" text-anchor="end" fill="#efefef">optunahub-registry</text><rect x="234" y="367" width="13.5" height="16" rx="4" fill="#338ced"/><text x="255.5" y="379" font-size="13" fill="#9c9c9c">3</text>
 </g></svg>
