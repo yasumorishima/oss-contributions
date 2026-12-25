@@ -51,7 +51,7 @@ jobs:
             while IFS="|" read -r PR TITLE; do
               [ -z "$PR" ] && continue
 
-              AUTHORS_JSON=$(gh pr view "$PR"                 --repo "$UPSTREAM"                 --json commits                 --jq "[.commits[].authors[] | {name, email}] | unique"                 2>/dev/null)
+              AUTHORS_JSON=$(gh pr view "$PR"                 --repo "$UPSTREAM"                 --json commits                 --jq "[.commits[].authors[] | {name, email, login}] | unique"                 2>/dev/null)
               [ -z "$AUTHORS_JSON" ] && continue
 
               PROBLEMS=""
@@ -61,7 +61,7 @@ jobs:
               if echo "$AUTHORS_JSON" | jq -e "any(.email == \"yasu@example.com\")" > /dev/null 2>&1; then
                 PROBLEMS="${PROBLEMS} dummy-email"
               fi
-              if echo "$AUTHORS_JSON" | jq -e "any(.email == \"fwyasu11@gmail.com\")" > /dev/null 2>&1; then
+              if echo "$AUTHORS_JSON" | jq -e "any(((.login // \"\") == \"$AUTHOR\" or (.login // \"\") == \"\") and ((.email // \"\") | ascii_downcase | endswith(\"@gmail.com\")))" > /dev/null 2>&1; then
                 PROBLEMS="${PROBLEMS} email-mismatch(gmail)"
               fi
 
@@ -117,7 +117,7 @@ jobs:
             echo "## 凡例"
             echo "- \`anthropic-trailer\`: \`Co-Authored-By: Claude ...\` trailer (\`noreply@anthropic.com\`) 混入"
             echo "- \`dummy-email\`: \`yasu@example.com\` (test/default) 混入"
-            echo "- \`email-mismatch(gmail)\`: \`fwyasu11@gmail.com\` 混入 (コミットのアドレスは \`90467955+yasumorishima@users.noreply.github.com\`)"
+            echo "- \`email-mismatch(gmail)\`: 自分のコミットに Gmail のアドレスが混入 (コミットのアドレスは \`90467955+yasumorishima@users.noreply.github.com\`)"
             echo ""
             echo "## 対応方針"
             echo "- 🟢 safe-to-fix: 人間 review ゼロ → \`git filter-branch\` + force-push で安全に rewrite 可能"
