@@ -110,7 +110,7 @@ jobs:
           {
             echo "## ⚠️ Commit Hygiene 違反検知"
             echo ""
-            echo "以下の OSS PR で問題が検知されました（ $(date -u +\"%Y-%m-%d %H:%MZ\") ）。"
+            echo "以下の OSS PR で問題が検知されました（ $(date -u +'%Y-%m-%d %H:%MZ') ）。"
             echo ""
             cat "${{ steps.scan.outputs.report_file }}"
             echo ""
@@ -142,6 +142,6 @@ jobs:
           ISSUE_TITLE="⚠️ [自動検知] OSS PR commit hygiene 違反"
           EXISTING_NUM=$(gh issue list             --repo yasumorishima/oss-contributions             --state open             --json number,title             | jq -r --arg t "$ISSUE_TITLE" "[.[] | select(.title == \$t)] | .[0].number // empty")
           if [ -n "$EXISTING_NUM" ]; then
-            gh issue close "$EXISTING_NUM"               --repo yasumorishima/oss-contributions               --comment "✅ 全 PR clean になりました（ $(date -u +\"%Y-%m-%d %H:%MZ\") ）。Auto-close。"
+            gh issue close "$EXISTING_NUM"               --repo yasumorishima/oss-contributions               --comment "✅ 全 PR clean になりました（ $(date -u +'%Y-%m-%d %H:%MZ') ）。Auto-close。"
             echo "📝 Issue #$EXISTING_NUM を auto-close"
           fi

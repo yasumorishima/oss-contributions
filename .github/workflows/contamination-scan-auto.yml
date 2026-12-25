@@ -247,13 +247,19 @@ jobs:
               [ -z "$WF_ID" ] && continue
               WF_FILE=$(basename "$WF_PATH")
 
+              # わざと動かしているもの（フォークの中の自分のワークフロー）は対象外
+              case "$FORK/$WF_FILE" in
+                yasumorishima/mirai-gikai/scrape_yokohama.yml|yasumorishima/mirai-gikai/summarize_yokohama.yml) continue ;;
+              esac
+
               # ワークフローファイルの中身を取得して schedule トリガーを検出
               CONTENT=$(gh api "repos/$FORK/contents/$WF_PATH?ref=$DEFAULT_BRANCH" \
                 --jq '.content' 2>/dev/null | base64 -d 2>/dev/null || echo "")
               [ -z "$CONTENT" ] && continue
 
               if echo "$CONTENT" | grep -q "schedule:"; then
-                CRON=$(echo "$CONTENT" | grep -A1 "schedule:" | grep "cron:" | head -1 | sed 's/.*cron: *//; s/[\"'"'"']//g; s/ *$//')
+                # schedule: と cron: の間にコメント行があっても読む。cron の後ろのコメントは落とす
+                CRON=$(echo "$CONTENT" | sed -n '/schedule:/,$p' | grep -E '^ *- *cron:' | head -1 | sed -E "s/.*cron: *//; s/ +#.*$//; s/[\"']//g; s/ *$//")
                 echo "::warning::SCHEDULED: $FORK の $WF_FILE にスケジュール実行あり (cron: $CRON)"
                 echo "- \`$FORK\` の \`$WF_FILE\` にスケジュール実行が有効 (cron: \`$CRON\`)" >> "$REPORT_FILE"
                 FAIL=true
@@ -378,4 +384,17 @@ jobs:
               --title "$ISSUE_TITLE" \
               --body-file "$BODY_FILE" \
               --label "bug"
+          fi
+
+      # 全部きれいになったら、残っている Issue を閉じる（閉じないと、直ったあとも残り続ける）
+      - name: Close issue if all clean
+        if: ${{ !(steps.forks.outputs.fail == 'true' || steps.unregistered.outputs.fail == 'true' || steps.files.outputs.fail == 'true' || steps.codeql.outputs.fail == 'true' || steps.scheduled.outputs.fail == 'true' || steps.prscan.outputs.fail == 'true') }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ISSUE_TITLE="⚠️ [自動検知] 自動修復できない問題が検出されました"
+          ISSUE_NUM=$(gh issue list --repo yasumorishima/oss-contributions --state open --json number,title \
+            | jq -r --arg t "$ISSUE_TITLE" '[.[] | select(.title == $t)] | .[0].number // empty')
+          if [ -n "$ISSUE_NUM" ]; then
+            gh issue close "$ISSUE_NUM" --repo yasumorishima/oss-contributions --comment "✅ 検出が 0 件になったので閉じます。"
           fi
