@@ -42,16 +42,17 @@ jobs:
           REPORT_FILE=$(mktemp)
           UPSTREAMS_FILE=$(mktemp)
           FAIL=false
+          FETCH_FAILED=false
 
           jq -r ".projects | keys[]" config.json > "$UPSTREAMS_FILE"
 
           while read -r UPSTREAM; do
-            PRS=$(gh pr list               --repo "$UPSTREAM"               --state open               --json number,headRepositoryOwner,title               --jq ".[] | select(.headRepositoryOwner.login == \"$AUTHOR\") | \"\(.number)|\(.title)\""               2>/dev/null)
+            PRS=$(gh pr list               --repo "$UPSTREAM"               --state open               --json number,headRepositoryOwner,title               --jq ".[] | select(.headRepositoryOwner.login == \"$AUTHOR\") | \"\(.number)|\(.title)\""               2>/dev/null) || FETCH_FAILED=true
 
             while IFS="|" read -r PR TITLE; do
               [ -z "$PR" ] && continue
 
-              AUTHORS_JSON=$(gh pr view "$PR"                 --repo "$UPSTREAM"                 --json commits                 --jq "[.commits[].authors[] | {name, email, login}] | unique"                 2>/dev/null)
+              AUTHORS_JSON=$(gh pr view "$PR"                 --repo "$UPSTREAM"                 --json commits                 --jq "[.commits[].authors[] | {name, email, login}] | unique"                 2>/dev/null) || FETCH_FAILED=true
               [ -z "$AUTHORS_JSON" ] && continue
 
               PROBLEMS=""
@@ -84,6 +85,7 @@ jobs:
           done < "$UPSTREAMS_FILE"
 
           echo "fail=$FAIL" >> "$GITHUB_OUTPUT"
+          echo "fetch_failed=$FETCH_FAILED" >> "$GITHUB_OUTPUT"
           echo "report_file=$REPORT_FILE" >> "$GITHUB_OUTPUT"
 
           {
@@ -135,7 +137,7 @@ jobs:
           fi
 
       - name: Close issue if all clean
-        if: steps.scan.outputs.fail != 'true'
+        if: steps.scan.outputs.fail != 'true' && steps.scan.outputs.fetch_failed != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
