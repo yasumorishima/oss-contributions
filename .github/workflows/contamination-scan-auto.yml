@@ -45,6 +45,19 @@ jobs:
           MISSING_FILE=$(mktemp)
           : > /tmp/fork_list.txt
 
+          # 後の step で使う。取得の失敗を /tmp/fetch_errors に残す（1 件でもあれば「0 件」と言えないので Issue を閉じない）。
+          # 404 は「無い」という答えなので、失敗に数えない
+          : > /tmp/fetch_errors
+          cat > /tmp/fetch.sh <<'SH'
+          fetch() {
+            local out err
+            err=$(mktemp)
+            if out=$("$@" 2>"$err"); then printf '%s' "$out"
+            elif ! grep -q 'HTTP 404' "$err"; then echo "${*:1:6}" >> /tmp/fetch_errors; fi
+            rm -f "$err"
+          }
+          SH
+
           while read -r upstream; do
             REPO_NAME=$(echo "$upstream" | cut -d/ -f2)
             FORK="$AUTHOR/$REPO_NAME"
@@ -137,6 +150,7 @@ jobs:
           # FORBIDDEN_FILES: fork に置く意味がなく、置くと害になるファイル
           # - codeql.yml: CodeQL Default Setup と物理的に併存不可（SARIF upload エラー）
           # - .coderabbit.yaml: CodeRabbit GitHub App アカウント全体設定で代替
+          . /tmp/fetch.sh
           FORBIDDEN_FILES=(".coderabbit.yaml" ".github/workflows/codeql.yml")
           REPORT_FILE=$(mktemp)
           FIXED_FILE=$(mktemp)
@@ -144,14 +158,14 @@ jobs:
           FIXED_COUNT=0
 
           while read -r FORK UPSTREAM; do
-            DEFAULT_BRANCH=$(gh api "repos/$FORK" --jq '.default_branch' 2>/dev/null || echo "")
+            DEFAULT_BRANCH=$(fetch gh api "repos/$FORK" --jq '.default_branch')
             if [ -z "$DEFAULT_BRANCH" ]; then
               continue
             fi
 
             for f in "${FORBIDDEN_FILES[@]}"; do
               # ファイル存在確認 + sha 取得を1回の API call で
-              FILE_INFO=$(gh api "repos/$FORK/contents/$f?ref=$DEFAULT_BRANCH" 2>/dev/null || echo "")
+              FILE_INFO=$(fetch gh api "repos/$FORK/contents/$f?ref=$DEFAULT_BRANCH")
               SHA=$(echo "$FILE_INFO" | jq -r '.sha // empty' 2>/dev/null)
               if [ -n "$SHA" ]; then
                 # 自動削除を試行（upstream 由来でも fork からは削除すべきが確定なので無条件）
@@ -221,6 +235,7 @@ jobs:
           REPORT_FILE=$(mktemp)
           FAIL=false
 
+          . /tmp/fetch.sh
           # config.json 登録フォーク + 未登録フォーク 両方をスキャン
           {
             # config.json 登録済み
@@ -228,18 +243,18 @@ jobs:
               echo "$FORK"
             done < /tmp/fork_list.txt
             # 未登録フォーク
-            gh repo list "$AUTHOR" --fork --no-archived --limit 500 --json name --jq ".[].name" | while read NAME; do
-              echo "$AUTHOR/$NAME"
-            done
-          } | sort -u > /tmp/all_forks.txt
+            fetch gh repo list "$AUTHOR" --fork --no-archived --limit 500 --json name --jq ".[].name" | sed "s#^#$AUTHOR/#"
+            echo
+          } | sed '/^$/d' | sort -u > /tmp/all_forks.txt
 
           while read -r FORK; do
             # 有効なワークフロー一覧を取得
-            WORKFLOWS=$(gh api "repos/$FORK/actions/workflows" \
-              --jq '.workflows[] | select(.state == "active") | "\(.id) \(.path)"' 2>/dev/null || echo "")
+            WORKFLOWS=$(fetch gh api "repos/$FORK/actions/workflows?per_page=100" \
+              --jq '.workflows[] | select(.state == "active") | "\(.id) \(.path)"')
             [ -z "$WORKFLOWS" ] && continue
 
-            DEFAULT_BRANCH=$(gh api "repos/$FORK" --jq '.default_branch' 2>/dev/null || echo "main")
+            DEFAULT_BRANCH=$(fetch gh api "repos/$FORK" --jq '.default_branch')
+            DEFAULT_BRANCH=${DEFAULT_BRANCH:-main}
 
             while IFS= read -r WF_LINE; do
               WF_ID=$(echo "$WF_LINE" | awk '{print $1}')
@@ -247,13 +262,19 @@ jobs:
               [ -z "$WF_ID" ] && continue
               WF_FILE=$(basename "$WF_PATH")
 
+              # わざと動かしているもの（フォークの中の自分のワークフロー）は対象外
+              case "$FORK/$WF_FILE" in
+                yasumorishima/mirai-gikai/scrape_yokohama.yml) continue ;;
+              esac
+
               # ワークフローファイルの中身を取得して schedule トリガーを検出
-              CONTENT=$(gh api "repos/$FORK/contents/$WF_PATH?ref=$DEFAULT_BRANCH" \
-                --jq '.content' 2>/dev/null | base64 -d 2>/dev/null || echo "")
+              CONTENT=$(fetch gh api "repos/$FORK/contents/$WF_PATH?ref=$DEFAULT_BRANCH" \
+                --jq '.content' | base64 -d 2>/dev/null || echo "")
               [ -z "$CONTENT" ] && continue
 
               if echo "$CONTENT" | grep -q "schedule:"; then
-                CRON=$(echo "$CONTENT" | grep -A1 "schedule:" | grep "cron:" | head -1 | sed 's/.*cron: *//; s/[\"'"'"']//g; s/ *$//')
+                # schedule: と cron: の間にコメント行があっても読む。cron の後ろのコメントは落とす
+                CRON=$(echo "$CONTENT" | sed -n '/schedule:/,$p' | grep -E '^ *- *cron:' | head -1 | sed -E "s/.*cron: *//; s/ +#.*$//; s/[\"']//g; s/ *$//")
                 echo "::warning::SCHEDULED: $FORK の $WF_FILE にスケジュール実行あり (cron: $CRON)"
                 echo "- \`$FORK\` の \`$WF_FILE\` にスケジュール実行が有効 (cron: \`$CRON\`)" >> "$REPORT_FILE"
                 FAIL=true
@@ -269,25 +290,24 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.FORK_ADMIN_PAT }}
         run: |
+          . /tmp/fetch.sh
           FORBIDDEN_FILES=(".coderabbit.yaml" ".github/workflows/codeql.yml")
           REPORT_FILE=$(mktemp)
           FAIL=false
           AUTHOR=$(jq -r '.author' config.json)
 
           while read -r FORK UPSTREAM; do
-            PRS=$(gh pr list \
+            PRS=$(fetch gh pr list \
               --repo "$UPSTREAM" \
               --state open \
               --json number,headRepositoryOwner \
-              --jq ".[] | select(.headRepositoryOwner.login == \"$AUTHOR\") | .number" \
-              2>/dev/null || echo "")
+              --jq ".[] | select(.headRepositoryOwner.login == \"$AUTHOR\") | .number")
 
             for PR in $PRS; do
-              FILES=$(gh pr view "$PR" \
+              FILES=$(fetch gh pr view "$PR" \
                 --repo "$UPSTREAM" \
                 --json files \
-                --jq '.files[].path' \
-                2>/dev/null || echo "")
+                --jq '.files[].path')
 
               for f in "${FORBIDDEN_FILES[@]}"; do
                 if echo "$FILES" | grep -qxF "$f"; then
@@ -378,4 +398,22 @@ jobs:
               --title "$ISSUE_TITLE" \
               --body-file "$BODY_FILE" \
               --label "bug"
+          fi
+
+      # 全部きれいになったら、残っている Issue を閉じる（閉じないと、直ったあとも残り続ける）
+      - name: Close issue if all clean
+        if: ${{ !(steps.forks.outputs.fail == 'true' || steps.unregistered.outputs.fail == 'true' || steps.files.outputs.fail == 'true' || steps.codeql.outputs.fail == 'true' || steps.scheduled.outputs.fail == 'true' || steps.prscan.outputs.fail == 'true') }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -s /tmp/fetch_errors ]; then
+            echo "::warning::取得できなかったものがあるので、0 件とは判断せず Issue は閉じません"
+            sort /tmp/fetch_errors | uniq -c
+            exit 0
+          fi
+          ISSUE_TITLE="⚠️ [自動検知] 自動修復できない問題が検出されました"
+          ISSUE_NUM=$(gh issue list --repo yasumorishima/oss-contributions --state open --json number,title \
+            | jq -r --arg t "$ISSUE_TITLE" '[.[] | select(.title == $t)] | .[0].number // empty')
+          if [ -n "$ISSUE_NUM" ]; then
+            gh issue close "$ISSUE_NUM" --repo yasumorishima/oss-contributions --comment "✅ 検出が 0 件になったので閉じます。"
           fi

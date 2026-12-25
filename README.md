@@ -62,10 +62,10 @@ Below is the full record, project by project. It is updated automatically every 
 
 ## Bounty discovery tools
 
-Automated watchers that surface active open-source bounties.
+Watchers that surface active open-source bounties.
 
-- [opire-watcher](https://github.com/yasumorishima/opire-watcher) — Opire (opire.dev), 3h cron, public
-- [algora-watcher](https://github.com/yasumorishima/algora-watcher) — Algora, daily cron, private (ToS: no scraper allowed)
+- [opire-watcher](https://github.com/yasumorishima/opire-watcher) — Opire (opire.dev), private; paused since 2026-12-02
+- [algora-watcher](https://github.com/yasumorishima/algora-watcher) — Algora, private (ToS: no scraper allowed); paused since 2026-12-02
 
 ## Summary
 
