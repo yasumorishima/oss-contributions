@@ -103,7 +103,7 @@ Watchers that surface active open-source bounties.
 | [BirdXplorer](https://github.com/codeforjapan/BirdXplorer) | Python | 2 | 2 | 0 | 0 |
 | [mapprint](https://github.com/codeforjapan/mapprint) | SCSS | 4 | 3 | 0 | 1 |
 | [d2](https://github.com/d2lang/d2) | Unknown | 1 | 0 | 0 | 1 |
-| [MathCAT](https://github.com/daisy/MathCAT) | Rust | 131 | 128 | 1 | 2 |
+| [MathCAT](https://github.com/daisy/MathCAT) | Rust | 132 | 130 | 0 | 2 |
 | [abr-geocoder](https://github.com/digital-go-jp/abr-geocoder) | TypeScript | 1 | 0 | 0 | 1 |
 | [gyroflow](https://github.com/gyroflow/gyroflow) | Rust | 2 | 1 | 1 | 0 |
 | [notify-rust](https://github.com/hoodie/notify-rust) | Rust | 1 | 0 | 0 | 1 |
@@ -120,7 +120,7 @@ Watchers that surface active open-source bounties.
 | [d2](https://github.com/terrastruct/d2) | Go | 1 | 0 | 0 | 1 |
 | [burn](https://github.com/tracel-ai/burn) | Rust | 1 | 1 | 0 | 0 |
 | [zio](https://github.com/zio/zio) | Unknown | 2 | 0 | 0 | 2 |
-| **Total** | | **243** | **196** | **14** | **33** |
+| **Total** | | **244** | **198** | **13** | **33** |
 
 ## Contributions by Project
 
@@ -459,6 +459,7 @@ Work log and to-do for the Japanese translation: [mathcat-ja-notes](https://gith
 
 | # | PR | Status | Description |
 |---|---|---|---|
+| 132 | [#1410](https://github.com/daisy/MathCAT/pull/1410) | Merged | ja: say 下に/上に … 付き for something below or above an expression |
 | 131 | [#1312](https://github.com/daisy/MathCAT/pull/1312) | Merged | ja: give every equilibrium arrow a reading, and read arctg, ctg, cotg, arcctg, arccotg as trig names |
 | 130 | [#1315](https://github.com/daisy/MathCAT/pull/1315) | Merged | ja: mark the modulo phrase を法として as verified |
 | 129 | [#1328](https://github.com/daisy/MathCAT/pull/1328) | Merged | ja: say 上付き for operator superscripts and 体積 for volume |
@@ -467,7 +468,7 @@ Work log and to-do for the Japanese translation: [mathcat-ja-notes](https://gith
 | 126 | [#1342](https://github.com/daisy/MathCAT/pull/1342) | Merged | ja: say 交わり and ユニオン for the intersection and union intents |
 | 125 | [#1364](https://github.com/daisy/MathCAT/pull/1364) | Merged | ja: give Japanese names to plain function names (max, min, sup, inf, det, ...) |
 | 124 | [#1365](https://github.com/daisy/MathCAT/pull/1365) | Merged | ja: say 平方/立方 for squared and cubed US length units |
-| 123 | [#1367](https://github.com/daisy/MathCAT/pull/1367) | Open | ja: fix the literal root order and read 根/空 correctly |
+| 123 | [#1367](https://github.com/daisy/MathCAT/pull/1367) | Merged | ja: fix the literal root order and read 根/空 correctly |
 | 122 | [#1289](https://github.com/daisy/MathCAT/pull/1289) | Merged | ja: speak arcsin, arcsinh, ... written as <mi> text |
 | 121 | [#1305](https://github.com/daisy/MathCAT/pull/1305) | Merged | ja: read cosec, cotan, tang, ... like csc, cot, tan, ... |
 | 120 | [#1200](https://github.com/daisy/MathCAT/pull/1200) | Merged | ja: mark the spell entries in ClearSpeak_Rules.yaml and general.yaml as verified |
