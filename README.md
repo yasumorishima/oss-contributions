@@ -88,7 +88,7 @@ Watchers that surface active open-source bounties.
 | [pybaseball](https://github.com/jldbc/pybaseball) | Python | 8 | 0 | 1 | 7 |
 | [pandas](https://github.com/pandas-dev/pandas) | Python | 1 | 1 | 0 | 0 |
 | [ezc3d](https://github.com/pyomeca/ezc3d) | C++ / Python | 1 | 1 | 0 | 0 |
-| [kouchou-ai](https://github.com/digitaldemocracy2030/kouchou-ai) | Python | 5 | 5 | 0 | 0 |
+| [kouchou-ai](https://github.com/digitaldemocracy2030/kouchou-ai) | Python | 8 | 8 | 0 | 0 |
 | [action-board](https://github.com/team-mirai-volunteer/action-board) | TypeScript / Next.js | 15 | 12 | 1 | 2 |
 | [fact-checker](https://github.com/team-mirai-volunteer/fact-checker) | TypeScript | 6 | 0 | 0 | 6 |
 | [post-checker](https://github.com/team-mirai-volunteer/post-checker) | TypeScript | 1 | 0 | 1 | 0 |
@@ -103,7 +103,7 @@ Watchers that surface active open-source bounties.
 | [BirdXplorer](https://github.com/codeforjapan/BirdXplorer) | Python | 2 | 2 | 0 | 0 |
 | [mapprint](https://github.com/codeforjapan/mapprint) | SCSS | 4 | 3 | 0 | 1 |
 | [d2](https://github.com/d2lang/d2) | Unknown | 1 | 0 | 0 | 1 |
-| [MathCAT](https://github.com/daisy/MathCAT) | Rust | 132 | 130 | 0 | 2 |
+| [MathCAT](https://github.com/daisy/MathCAT) | Rust | 133 | 131 | 0 | 2 |
 | [abr-geocoder](https://github.com/digital-go-jp/abr-geocoder) | TypeScript | 1 | 0 | 0 | 1 |
 | [gyroflow](https://github.com/gyroflow/gyroflow) | Rust | 2 | 1 | 1 | 0 |
 | [notify-rust](https://github.com/hoodie/notify-rust) | Rust | 1 | 0 | 0 | 1 |
@@ -120,7 +120,7 @@ Watchers that surface active open-source bounties.
 | [d2](https://github.com/terrastruct/d2) | Go | 1 | 0 | 0 | 1 |
 | [burn](https://github.com/tracel-ai/burn) | Rust | 1 | 1 | 0 | 0 |
 | [zio](https://github.com/zio/zio) | Unknown | 2 | 0 | 0 | 2 |
-| **Total** | | **244** | **198** | **13** | **33** |
+| **Total** | | **248** | **202** | **13** | **33** |
 
 ## Contributions by Project
 
@@ -300,6 +300,9 @@ Easy to use C3D reader/writer for C++, Python and MATLAB. Used in biomechanics r
 
 | # | PR | Status | Description |
 |---|---|---|---|
+| 8 | [#1368](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1368) | Merged | feat(api): 公開中のレポートを静的サイトの zip で書き出す API を追加する (#885) |
+| 7 | [#1377](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1377) | Merged | feat: 管理画面の HTML 書き出しを、API が組み立てる経路に切り替えられるようにする (#885) |
+| 6 | [#1384](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1384) | Merged | feat: HTML 書き出しを API に一本化し、static-site-builder を廃止する (#885) |
 | 5 | [#1061](https://github.com/digitaldemocracy2030/kouchou-ai/pull/1061) | Merged | docs: Node runtime 依存一覧に漏れていた Server Action 2 本を追記し、本数と古い記述を直す |
 | 4 | [#935](https://github.com/digitaldemocracy2030/kouchou-ai/pull/935) | Merged | feat(public-viewer): データ非依存な静的出力 (shell ビルド) を追加 (#885) |
 | 3 | [#936](https://github.com/digitaldemocracy2030/kouchou-ai/pull/936) | Merged | docs: export ビルドで OGP 画像が生成されない点を訂正 (#885) |
@@ -459,6 +462,7 @@ Work log and to-do for the Japanese translation: [mathcat-ja-notes](https://gith
 
 | # | PR | Status | Description |
 |---|---|---|---|
+| 133 | [#1459](https://github.com/daisy/MathCAT/pull/1459) | Merged | ja: say the order once in Verbose partial derivatives with one variable |
 | 132 | [#1410](https://github.com/daisy/MathCAT/pull/1410) | Merged | ja: say 下に/上に … 付き for something below or above an expression |
 | 131 | [#1312](https://github.com/daisy/MathCAT/pull/1312) | Merged | ja: give every equilibrium arrow a reading, and read arctg, ctg, cotg, arcctg, arccotg as trig names |
 | 130 | [#1315](https://github.com/daisy/MathCAT/pull/1315) | Merged | ja: mark the modulo phrase を法として as verified |
