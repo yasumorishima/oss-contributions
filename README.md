@@ -48,7 +48,7 @@ A live earthquake early-warning viewer for Japan. I added map layers for volcano
 </tr>
 </table>
 
-Other projects include [OpenFisca-Japan](https://github.com/project-inclusive/OpenFisca-Japan) (a calculator that shows which public support a household may receive; I added six programs), [Optuna](https://github.com/optuna/optuna), [pandas](https://github.com/pandas-dev/pandas), and tools from Google, NASA, Apache and LINE. Every one is listed below.
+Other projects include [OpenFisca-Japan](https://github.com/project-inclusive/OpenFisca-Japan) (a calculator that shows which public support a household may receive; I added seven programs), [Optuna](https://github.com/optuna/optuna), [pandas](https://github.com/pandas-dev/pandas), and tools from Google, NASA, Apache and LINE. Every one is listed below.
 
 ## Words used below
 

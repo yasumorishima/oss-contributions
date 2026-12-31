@@ -48,7 +48,7 @@ Gyroflow は、アクションカメラやドローンで撮ったぶれた映�
 </tr>
 </table>
 
-ほかに、[OpenFisca-Japan](https://github.com/project-inclusive/OpenFisca-Japan)（世帯の状況から受けられそうな公的支援を調べる計算ツール。6 件の制度の実装が採用）、[Optuna](https://github.com/optuna/optuna)、[pandas](https://github.com/pandas-dev/pandas)、Google・NASA・Apache・LINE のツールなどにも貢献しています。全件は英語版の一覧にあります。
+ほかに、[OpenFisca-Japan](https://github.com/project-inclusive/OpenFisca-Japan)（世帯の状況から受けられそうな公的支援を調べる計算ツール。7 件の制度の実装が採用）、[Optuna](https://github.com/optuna/optuna)、[pandas](https://github.com/pandas-dev/pandas)、Google・NASA・Apache・LINE のツールなどにも貢献しています。全件は英語版の一覧にあります。
 
 ## 用語
 
