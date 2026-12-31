@@ -103,7 +103,7 @@ Watchers that surface active open-source bounties.
 | [BirdXplorer](https://github.com/codeforjapan/BirdXplorer) | Python | 2 | 2 | 0 | 0 |
 | [mapprint](https://github.com/codeforjapan/mapprint) | SCSS | 4 | 3 | 0 | 1 |
 | [d2](https://github.com/d2lang/d2) | Unknown | 1 | 0 | 0 | 1 |
-| [MathCAT](https://github.com/daisy/MathCAT) | Rust | 133 | 131 | 0 | 2 |
+| [MathCAT](https://github.com/daisy/MathCAT) | Rust | 136 | 132 | 2 | 2 |
 | [abr-geocoder](https://github.com/digital-go-jp/abr-geocoder) | TypeScript | 1 | 0 | 0 | 1 |
 | [gyroflow](https://github.com/gyroflow/gyroflow) | Rust | 2 | 1 | 1 | 0 |
 | [notify-rust](https://github.com/hoodie/notify-rust) | Rust | 1 | 0 | 0 | 1 |
@@ -114,13 +114,13 @@ Watchers that surface active open-source bounties.
 | [nvda](https://github.com/nvaccess/nvda) | Unknown | 2 | 0 | 0 | 2 |
 | [openclaw](https://github.com/openclaw/openclaw) | TypeScript | 1 | 1 | 0 | 0 |
 | [graph_weather](https://github.com/openclimatefix/graph_weather) | Python | 4 | 0 | 2 | 2 |
-| [OpenFisca-Japan](https://github.com/project-inclusive/OpenFisca-Japan) | TypeScript | 7 | 6 | 1 | 0 |
+| [OpenFisca-Japan](https://github.com/project-inclusive/OpenFisca-Japan) | TypeScript | 7 | 7 | 0 | 0 |
 | [musicblocks-v4](https://github.com/sugarlabs/musicblocks-v4) | TypeScript | 1 | 1 | 0 | 0 |
 | [tailcallhq.github.io](https://github.com/tailcallhq/tailcallhq.github.io) | Unknown | 1 | 0 | 0 | 1 |
 | [d2](https://github.com/terrastruct/d2) | Go | 1 | 0 | 0 | 1 |
 | [burn](https://github.com/tracel-ai/burn) | Rust | 1 | 1 | 0 | 0 |
 | [zio](https://github.com/zio/zio) | Unknown | 2 | 0 | 0 | 2 |
-| **Total** | | **248** | **202** | **13** | **33** |
+| **Total** | | **251** | **204** | **14** | **33** |
 
 ## Contributions by Project
 
@@ -462,6 +462,9 @@ Work log and to-do for the Japanese translation: [mathcat-ja-notes](https://gith
 
 | # | PR | Status | Description |
 |---|---|---|---|
+| 136 | [#1485](https://github.com/daisy/MathCAT/pull/1485) | Merged | Add Japanese math braille |
+| 135 | [#1503](https://github.com/daisy/MathCAT/pull/1503) | Open | ja: read square roots as ルート |
+| 134 | [#1504](https://github.com/daisy/MathCAT/pull/1504) | Open | ja: read an exponent that is an expression with 乗 |
 | 133 | [#1459](https://github.com/daisy/MathCAT/pull/1459) | Merged | ja: say the order once in Verbose partial derivatives with one variable |
 | 132 | [#1410](https://github.com/daisy/MathCAT/pull/1410) | Merged | ja: say 下に/上に … 付き for something below or above an expression |
 | 131 | [#1312](https://github.com/daisy/MathCAT/pull/1312) | Merged | ja: give every equilibrium arrow a reading, and read arctg, ctg, cotg, arcctg, arccotg as trig names |
@@ -691,7 +694,7 @@ Graph-based weather forecasting models. Originally, PyTorch implementation of Ry
 
 | # | PR | Status | Description |
 |---|---|---|---|
-| 7 | [#508](https://github.com/project-inclusive/OpenFisca-Japan/pull/508) | Open | 高等教育の修学支援新制度の給付型奨学金（学資支給金）を実装 |
+| 7 | [#508](https://github.com/project-inclusive/OpenFisca-Japan/pull/508) | Merged | 高等教育の修学支援新制度の給付型奨学金（学資支給金）を実装 |
 | 6 | [#484](https://github.com/project-inclusive/OpenFisca-Japan/pull/484) | Merged | 職業訓練受講給付金を実装 |
 | 5 | [#483](https://github.com/project-inclusive/OpenFisca-Japan/pull/483) | Merged | 高等教育の修学支援新制度（授業料等減免）を実装 |
 | 4 | [#481](https://github.com/project-inclusive/OpenFisca-Japan/pull/481) | Merged | 母子父子寡婦福祉資金貸付金を実装 |
