@@ -103,7 +103,7 @@ Watchers that surface active open-source bounties.
 | [BirdXplorer](https://github.com/codeforjapan/BirdXplorer) | Python | 2 | 2 | 0 | 0 |
 | [mapprint](https://github.com/codeforjapan/mapprint) | SCSS | 4 | 3 | 0 | 1 |
 | [d2](https://github.com/d2lang/d2) | Unknown | 1 | 0 | 0 | 1 |
-| [MathCAT](https://github.com/daisy/MathCAT) | Rust | 136 | 132 | 2 | 2 |
+| [MathCAT](https://github.com/daisy/MathCAT) | Rust | 141 | 136 | 3 | 2 |
 | [abr-geocoder](https://github.com/digital-go-jp/abr-geocoder) | TypeScript | 1 | 0 | 0 | 1 |
 | [gyroflow](https://github.com/gyroflow/gyroflow) | Rust | 2 | 1 | 1 | 0 |
 | [notify-rust](https://github.com/hoodie/notify-rust) | Rust | 1 | 0 | 0 | 1 |
@@ -120,7 +120,7 @@ Watchers that surface active open-source bounties.
 | [d2](https://github.com/terrastruct/d2) | Go | 1 | 0 | 0 | 1 |
 | [burn](https://github.com/tracel-ai/burn) | Rust | 1 | 1 | 0 | 0 |
 | [zio](https://github.com/zio/zio) | Unknown | 2 | 0 | 0 | 2 |
-| **Total** | | **251** | **204** | **14** | **33** |
+| **Total** | | **256** | **208** | **15** | **33** |
 
 ## Contributions by Project
 
@@ -462,9 +462,14 @@ Work log and to-do for the Japanese translation: [mathcat-ja-notes](https://gith
 
 | # | PR | Status | Description |
 |---|---|---|---|
+| 141 | [#1505](https://github.com/daisy/MathCAT/pull/1505) | Merged | ja: drop オブ after function names, sums and integrals |
+| 140 | [#1507](https://github.com/daisy/MathCAT/pull/1507) | Open | ja: read long or ambiguous exponents as superscripts again |
+| 139 | [#1509](https://github.com/daisy/MathCAT/pull/1509) | Merged | ja: say オブ before longer radicands and arguments |
+| 138 | [#1514](https://github.com/daisy/MathCAT/pull/1514) | Open | ja: say 分数 and 分数終了 around a fraction that is the argument of a function |
+| 137 | [#1515](https://github.com/daisy/MathCAT/pull/1515) | Open | ja: read the closing parenthesis of a short argument before a multiplication |
 | 136 | [#1485](https://github.com/daisy/MathCAT/pull/1485) | Merged | Add Japanese math braille |
-| 135 | [#1503](https://github.com/daisy/MathCAT/pull/1503) | Open | ja: read square roots as ルート |
-| 134 | [#1504](https://github.com/daisy/MathCAT/pull/1504) | Open | ja: read an exponent that is an expression with 乗 |
+| 135 | [#1503](https://github.com/daisy/MathCAT/pull/1503) | Merged | ja: read square roots as ルート |
+| 134 | [#1504](https://github.com/daisy/MathCAT/pull/1504) | Merged | ja: read an exponent that is an expression with 乗 |
 | 133 | [#1459](https://github.com/daisy/MathCAT/pull/1459) | Merged | ja: say the order once in Verbose partial derivatives with one variable |
 | 132 | [#1410](https://github.com/daisy/MathCAT/pull/1410) | Merged | ja: say 下に/上に … 付き for something below or above an expression |
 | 131 | [#1312](https://github.com/daisy/MathCAT/pull/1312) | Merged | ja: give every equilibrium arrow a reading, and read arctg, ctg, cotg, arcctg, arccotg as trig names |
